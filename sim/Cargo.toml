@@ -1,0 +1,20 @@
+[package]
+name = "balatro_sim"
+version = "0.1.0"
+edition = "2021"
+description = "PyO3 bridge exposing the balatro-rs engine (third_party/balatro-rs/core) as JSON to Python"
+
+[lib]
+name = "balatro_sim"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23.1", features = ["extension-module", "abi3-py38"] }
+balatro-rs = { path = "../third_party/balatro-rs/core" }
+serde_json = "1"
+strum = { version = "0.26", features = ["derive"] }
+rand = "~0.8.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

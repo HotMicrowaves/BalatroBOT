@@ -1,0 +1,722 @@
+INFO - [♥] Lovely 0.10.0
+INFO - [♥] Game directory is at "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Balatro"
+INFO - [♥] Writing logs to "C:\\Users\\squea\\AppData\\Roaming\\Balatro\\Mods\\lovely\\log"
+INFO - [♥] Using mod directory at "C:\\Users\\squea\\AppData\\Roaming\\Balatro\\Mods"
+INFO - [♥] Cleaning up dump directory at "C:\\Users\\squea\\AppData\\Roaming\\Balatro\\Mods\\lovely\\dump"
+INFO - [♥] Cleaning up game-dump directory at "C:\\Users\\squea\\AppData\\Roaming\\Balatro\\Mods\\lovely\\game-dump"
+INFO - [♥] Initialization complete in 142ms
+INFO - [♥] Applied 1 patch to 'conf.lua'
+INFO - [♥] Applied 1 patch to '=[love "wrap_GraphicsShader.lua"]'
+INFO - [♥] Applied 1 patch to '=[lovely SMODS.preflight.core "src/preflight/core.lua"]'
+INFO - [G] Failed to connect to the debug server
+INFO - [G] 2026-12-09 17:57:50 :: DEBUG :: DebugConsole :: Steamodded Debug Socket started !
+INFO - [G] [stage]	Loading APIs
+INFO - [G] [stage]	Processing Mod Files
+INFO - [G] 2026-12-09 17:57:50 :: ERROR :: Loader :: Found invalid metadata JSON file at C:/Users/squea/AppData/Roaming/Balatro/Mods/DebugPlus-1.0.0/manifest.json, ignoring: [lovely SMODS.preflight.loader "src/preflight/loader.lua"]:321: id
+INFO - [G] 2026-12-09 17:57:50 :: TRACE :: Loader :: Processing Mod file (Legacy header): smods.lua
+INFO - [G] 2026-12-09 17:57:50 :: TRACE :: Loader :: Saving Mod Info: DebugPlus
+INFO - [G] 2026-12-09 17:57:50 :: WARN  :: Utils :: Trailing dot found in version "1.~".
+INFO - [G] 2026-12-09 17:57:50 :: INFO  :: Loader :: Valid JSON file found
+INFO - [G] 2026-12-09 17:57:50 :: ERROR :: Loader :: Found invalid metadata JSON file at C:/Users/squea/AppData/Roaming/Balatro/Mods/balatrobot-1.5.2-local/.claude/settings.json, ignoring: [lovely SMODS.preflight.loader "src/preflight/loader.lua"]:321: id
+INFO - [G] 2026-12-09 17:57:50 :: WARN  :: Utils :: Trailing dot found in version "1.~".
+INFO - [G] 2026-12-09 17:57:50 :: INFO  :: Loader :: Valid JSON file found
+INFO - [G] 2026-12-09 17:57:50 :: INFO  :: Steamodded :: Preflight loaded after 2.0421716
+INFO - [♥] Applied 16 patches to 'main.lua'
+INFO - [G] load save
+INFO - [♥] Applied 16 patches to 'engine/controller.lua'
+INFO - [♥] Applied 16 patches to 'back.lua'
+INFO - [♥] Applied 10 patches to 'tag.lua'
+INFO - [♥] Applied 5 patches to 'engine/event.lua'
+INFO - [♥] Applied 1 patch to 'engine/node.lua'
+INFO - [♥] Applied 2 patches to 'engine/moveable.lua'
+INFO - [♥] Applied 5 patches to 'engine/sprite.lua'
+INFO - [♥] Applied 7 patches to 'engine/animatedsprite.lua'
+INFO - [♥] Applied 80 patches to 'functions/misc_functions.lua'
+INFO - [♥] Applied 77 patches to 'game.lua'
+INFO - [♥] Applied 4 patches to 'globals.lua'
+INFO - [♥] Applied 15 patches to 'engine/ui.lua'
+INFO - [♥] Applied 153 patches to 'functions/UI_definitions.lua'
+INFO - [♥] Applied 67 patches to 'functions/state_events.lua'
+INFO - [♥] Applied 155 patches to 'functions/common_events.lua'
+INFO - [♥] Applied 69 patches to 'functions/button_callbacks.lua'
+INFO - [♥] Applied 246 patches to 'card.lua'
+INFO - [♥] Applied 22 patches to 'cardarea.lua'
+INFO - [♥] Applied 43 patches to 'blind.lua'
+INFO - [♥] Applied 10 patches to 'card_character.lua'
+INFO - [♥] Applied 26 patches to 'engine/text.lua'
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: SMODS :: Steamodded v26.1002.0
+INFO - [♥] Applied 9 patches to 'engine/sound_manager.lua'
+INFO - [♥] Applied 1 patch to 'CRT.fs'
+INFO - [♥] Applied 1 patch to 'engine/save_manager.lua'
+INFO - [♥] Applied 2 patches to 'flame.fs'
+INFO - [♥] Applied 2 patches to 'vortex.fs'
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.SETTINGS :: Patched love.update with dt=0.016666666666667
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.SERVER :: Loaded OpenRPC spec from C:/Users/squea/AppData/Roaming/Balatro/Mods/balatrobot-1.5.2-local/src/lua/utils/openrpc.json
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.SERVER :: HTTP server listening on http://127.0.0.1:12346
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/health.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: health
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/gamestate.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: gamestate
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/save.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: save
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/load.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: load
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/screenshot.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: screenshot
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/set.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: set
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/add.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: add
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/menu.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: menu
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/start.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: start
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/skip.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: skip
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/select.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: select
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/play.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: play
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/discard.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: discard
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/cash_out.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: cash_out
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/next_round.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: next_round
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/reroll.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: reroll
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/buy.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: buy
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/pack.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: pack
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/rearrange.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: rearrange
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/sell.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: sell
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loading endpoint: src/lua/endpoints/use.lua
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Registered endpoint: use
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Loaded 21 endpoint(s)
+INFO - [G] 2026-12-09 17:57:51 :: DEBUG :: BB.DISPATCHER :: Dispatcher initialized successfully
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: BB.BALATROBOT :: BalatroBot loaded - version 1.5.1
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: RL_STATE :: installed rl block on BB_GAMESTATE
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: TIMER :: [0000] Injected Fonts in 0.001 ms
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: TIMER :: [0000] Injected DynaTextEffects in 0.010 ms
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: TIMER :: [0000] Injected Language in 0.001 ms
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: TIMER :: [0080] Injected Attribute in 0.167 ms
+INFO - [G] 2026-12-09 17:57:51 :: INFO  :: TIMER :: [0000] Injected [INTERNAL] in 5.112 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0005] Injected Atlas in 189.828 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0003] Injected Sound in 0.809 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0002] Injected Gradient in 0.011 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0008] Injected Stake in 0.504 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0004] Injected Rarity in 0.027 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0004] Injected ObjectType in 0.036 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0052] Injected Center in 0.366 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0007] Injected Undiscovered Sprite in 0.014 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0002] Injected Blind in 0.012 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0004] Injected Seal in 0.260 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0004] Injected Suit in 0.168 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0013] Injected Rank in 0.094 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0028] Injected DeckSkin in 0.457 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0017] Injected JimboQuip in 0.041 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0012] Injected PokerHand in 0.055 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0020] Injected Challenge in 0.064 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0000] Injected Tag in 0.001 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0004] Injected Sticker in 0.126 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0000] Injected Shader in 0.001 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0001] Injected ScreenShader in 0.014 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0003] Injected Keybind in 0.017 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0000] Injected Achievement in 0.044 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0002] Injected Scoring_Parameters in 0.136 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0003] Injected Scoring_Calculations in 0.010 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0000] Injected SpriteParticle in 0.001 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0023] Injected Draw Step in 0.058 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0002] Injected RunSelectPages in 0.011 ms
+INFO - [G] 2026-12-09 17:57:52 :: INFO  :: TIMER :: [0000] Injected [INTERNAL] in 8.034 ms
+Setting breakpad minidump AppID = 2379780
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561198409449585 [API loaded no]
+INFO - [G] [DebugPlus]	Press [/] to toggle console and press [shift] + [/] to toggle new log previews
+INFO - [G] 2026-12-09 17:57:52 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:57:52 :: DEBUG :: BB.REQUEST :: health()
+INFO - [G] 2026-12-09 17:57:52 :: DEBUG :: BB.ENDPOINTS :: Init health()
+INFO - [G] 2026-12-09 17:57:52 :: DEBUG :: BB.ENDPOINTS :: Return health()
+INFO - [G] 2026-12-09 17:57:52 :: DEBUG :: BB.RESPONSE :: health OK (0ms)
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.REQUEST :: gamestate()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Init gamestate()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Return gamestate()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.RESPONSE :: gamestate OK (0ms)
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.RESPONSE :: menu OK (2ms)
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 17:58:05 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.RESPONSE :: start OK (474ms)
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.RESPONSE :: select OK (208ms)
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.REQUEST :: add({key="j_mail"})
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_mail (joker)
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_mail
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.RESPONSE :: add OK (11ms)
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.REQUEST :: set({chips=299})
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Init set()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Return set()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.RESPONSE :: set OK (4ms)
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.REQUEST :: play({cards=[0]})
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 17:58:06 :: DEBUG :: BB.ENDPOINTS :: Playing 1 cards: A♥
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.ENDPOINTS :: Return play() - cash out
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.RESPONSE :: play OK (724ms)
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.REQUEST :: cash_out()
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.ENDPOINTS :: Init cash_out()
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.ENDPOINTS :: Return cash_out() - reached SHOP state
+INFO - [G] 2026-12-09 17:58:07 :: DEBUG :: BB.RESPONSE :: cash_out OK (159ms)
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.REQUEST :: gamestate()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Init gamestate()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Return gamestate()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.RESPONSE :: gamestate OK (0ms)
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.RESPONSE :: menu OK (2ms)
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 17:58:58 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.RESPONSE :: start OK (380ms)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.RESPONSE :: select OK (192ms)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.REQUEST :: add({key="j_mail"})
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_mail (joker)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_mail
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.RESPONSE :: add OK (9ms)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.REQUEST :: discard({cards=[1]})
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Discarding 1 cards: 10♦ (3 discards left)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.RESPONSE :: discard OK (120ms)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.REQUEST :: set({chips=299})
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Init set()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Return set()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.RESPONSE :: set OK (3ms)
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.REQUEST :: play({cards=[0]})
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 17:58:59 :: DEBUG :: BB.ENDPOINTS :: Playing 1 cards: Q♥
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.ENDPOINTS :: Return play() - cash out
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.RESPONSE :: play OK (742ms)
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.REQUEST :: cash_out()
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.ENDPOINTS :: Init cash_out()
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.ENDPOINTS :: Return cash_out() - reached SHOP state
+INFO - [G] 2026-12-09 17:59:00 :: DEBUG :: BB.RESPONSE :: cash_out OK (125ms)
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.RESPONSE :: menu OK (2ms)
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:01 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.RESPONSE :: start OK (454ms)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.RESPONSE :: select OK (229ms)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.REQUEST :: add({key="j_golden"})
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_golden (joker)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_golden
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.REQUEST :: add({key="j_trading"})
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_trading (joker)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_trading
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.RESPONSE :: add OK (12ms)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.REQUEST :: discard({cards=[1,3,4,6,7]})
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Discarding 5 cards: Q♦, J♣, 10♦, 5♣, 5♦ (3 discards left)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.RESPONSE :: discard OK (197ms)
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.REQUEST :: play({cards=[1,3,5]})
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:02 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: J♥, 9♠, 8♥
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.RESPONSE :: play OK (429ms)
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.REQUEST :: play({cards=[1,5,6]})
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: A♥, 9♥, 7♠
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.RESPONSE :: play OK (478ms)
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.REQUEST :: play({cards=[2,5,7]})
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:03 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: K♠, 9♦, 4♣
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.RESPONSE :: play OK (432ms)
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.REQUEST :: play({cards=[1,2,3,5,6]})
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.ENDPOINTS :: Playing 5 cards: A♦, J♦, 10♥, 5♥, 4♦
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.RESPONSE :: play OK (399ms)
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:04 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.RESPONSE :: menu OK (484ms)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.RESPONSE :: start OK (437ms)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.RESPONSE :: select OK (213ms)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.REQUEST :: add({key="j_faceless"})
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_faceless (joker)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_faceless
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.REQUEST :: add({key="j_reserved_parking"})
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_reserved_parking (joker)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_reserved_parking
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.RESPONSE :: add OK (9ms)
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.REQUEST :: discard({cards=[0,3,4,5,7]})
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:05 :: DEBUG :: BB.ENDPOINTS :: Discarding 5 cards: A♦, J♠, 7♣, 6♠, 2♦ (3 discards left)
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.RESPONSE :: discard OK (175ms)
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.REQUEST :: play({cards=[1,5,6]})
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: K♥, 6♦, 5♦
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.RESPONSE :: play OK (398ms)
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,6]})
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: K♠, Q♠, 3♥
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.RESPONSE :: play OK (457ms)
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,2,7]})
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:06 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: Q♣, J♣, 10♥, 2♥
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.RESPONSE :: play OK (383ms)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.REQUEST :: discard({cards=[0,2,3,7]})
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Discarding 4 cards: A♣, 7♦, 6♣, 2♣ (2 discards left)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.RESPONSE :: discard OK (130ms)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.REQUEST :: discard({cards=[0,1,3]})
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Discarding 3 cards: Q♦, 9♥, 8♣ (1 discards left)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.RESPONSE :: discard OK (116ms)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.REQUEST :: discard({cards=[1,2,7]})
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Discarding 3 cards: 9♦, 5♥, 3♦ (0 discards left)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.RESPONSE :: discard OK (117ms)
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.REQUEST :: play({cards=[0,4]})
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:07 :: DEBUG :: BB.ENDPOINTS :: Playing 2 cards: A♠, 4♥
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.RESPONSE :: play OK (329ms)
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.RESPONSE :: menu OK (536ms)
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:08 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: start OK (399ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: select OK (201ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: add({key="j_rocket"})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_rocket (joker)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_rocket
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: add({key="j_mail"})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_mail (joker)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_mail
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: discard({cards=[4,5]})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Discarding 2 cards: 9♣, 8♥ (3 discards left)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: discard OK (102ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: discard({cards=[0,2,4,5]})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Discarding 4 cards: A♥, Q♥, 9♥, 8♣ (2 discards left)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: discard OK (160ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: discard({cards=[1,4,5,6]})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Discarding 4 cards: Q♠, 7♦, 5♠, 3♠ (1 discards left)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: discard OK (141ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: discard({cards=[4,7]})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Discarding 2 cards: 7♠, 2♠ (0 discards left)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.RESPONSE :: discard OK (102ms)
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.REQUEST :: play({cards=[0,4,7]})
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:09 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: K♥, 8♠, 4♠
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.RESPONSE :: play OK (371ms)
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,4,7]})
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: K♠, J♣, 9♦, 2♣
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.RESPONSE :: play OK (376ms)
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.REQUEST :: play({cards=[1,2,3,5]})
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:10 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: J♦, 10♥, 10♦, 6♥
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.RESPONSE :: play OK (494ms)
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.REQUEST :: play({cards=[0,5]})
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Playing 2 cards: K♣, 5♣
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.RESPONSE :: play OK (299ms)
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.RESPONSE :: menu OK (516ms)
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:11 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.RESPONSE :: start OK (439ms)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.RESPONSE :: select OK (208ms)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.REQUEST :: add({key="j_delayed_grat"})
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_delayed_grat (joker)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_delayed_grat
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.REQUEST :: add({key="j_trading"})
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_trading (joker)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_trading
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.RESPONSE :: add OK (9ms)
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,3,6]})
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:12 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: A♦, K♠, J♠, 5♦
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.RESPONSE :: play OK (395ms)
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,3]})
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: K♥, Q♣, 7♦
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.RESPONSE :: play OK (369ms)
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.REQUEST :: play({cards=[1,4,5,6,7]})
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Playing 5 cards: 7♣, 6♦, 3♥, 3♣, 2♦
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.RESPONSE :: play OK (523ms)
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.REQUEST :: discard({cards=[1,2,5,6]})
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:13 :: DEBUG :: BB.ENDPOINTS :: Discarding 4 cards: Q♠, J♣, 6♣, 5♥ (3 discards left)
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.RESPONSE :: discard OK (138ms)
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.REQUEST :: discard({cards=[0,1,2,4,5]})
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Discarding 5 cards: A♣, Q♦, 10♥, 6♠, 4♠ (2 discards left)
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.RESPONSE :: discard OK (156ms)
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.REQUEST :: play({cards=[0,3,4,5]})
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: 10♦, 8♣, 4♣, 4♦
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.RESPONSE :: play OK (383ms)
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:14 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.RESPONSE :: menu OK (516ms)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.RESPONSE :: start OK (396ms)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.RESPONSE :: select OK (187ms)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.REQUEST :: add({key="j_rough_gem"})
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_rough_gem (joker)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_rough_gem
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.RESPONSE :: add OK (8ms)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.REQUEST :: add({key="j_trading"})
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_trading (joker)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_trading
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.REQUEST :: play({cards=[2,3,5,6,7]})
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:15 :: DEBUG :: BB.ENDPOINTS :: Playing 5 cards: Q♣, J♠, 6♠, 5♦, 2♦
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.RESPONSE :: play OK (427ms)
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.REQUEST :: discard({cards=[3,4]})
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Discarding 2 cards: 7♣, 7♦ (3 discards left)
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.RESPONSE :: discard OK (98ms)
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.REQUEST :: discard({cards=[2,4,7]})
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Init discard()
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Discarding 3 cards: K♥, 6♣, 3♣ (2 discards left)
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Return discard()
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.RESPONSE :: discard OK (129ms)
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.REQUEST :: play({cards=[1,4,6,7]})
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:16 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: K♠, 6♦, 3♥, 2♥
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.RESPONSE :: play OK (420ms)
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.REQUEST :: play({cards=[0,3,6,7]})
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: A♣, J♣, 4♠, 2♣
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.RESPONSE :: play OK (410ms)
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.REQUEST :: play({cards=[2,3,4]})
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Playing 3 cards: Q♦, 10♥, 9♥
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.RESPONSE :: play OK (349ms)
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:17 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.RESPONSE :: menu OK (483ms)
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.RESPONSE :: start OK (471ms)
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:18 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.RESPONSE :: select OK (220ms)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.REQUEST :: add({key="j_delayed_grat"})
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_delayed_grat (joker)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_delayed_grat
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.RESPONSE :: add OK (9ms)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.REQUEST :: add({key="j_trading"})
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_trading (joker)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_trading
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.RESPONSE :: add OK (9ms)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.REQUEST :: play({cards=[2,3,4,6]})
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: Q♣, J♠, 7♣, 5♦
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.RESPONSE :: play OK (452ms)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.REQUEST :: play({cards=[0,3,4,7]})
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: A♦, 7♦, 6♠, 2♦
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.RESPONSE :: play OK (446ms)
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.REQUEST :: play({cards=[5,7]})
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:19 :: DEBUG :: BB.ENDPOINTS :: Playing 2 cards: 5♥, 3♣
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.RESPONSE :: play OK (313ms)
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.REQUEST :: play({cards=[1,3]})
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.ENDPOINTS :: Playing 2 cards: K♥, 10♥
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.RESPONSE :: play OK (274ms)
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:20 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.RESPONSE :: menu OK (474ms)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.RESPONSE :: start OK (429ms)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.RESPONSE :: select OK (200ms)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.REQUEST :: add({key="j_rocket"})
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_rocket (joker)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_rocket
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.RESPONSE :: add OK (13ms)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.REQUEST :: add({key="j_todo_list"})
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Init add()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Initial voucher count: 0
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: SMODS.add_card called for: j_todo_list (joker)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Card added successfully: j_todo_list
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.RESPONSE :: add OK (10ms)
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.REQUEST :: play({cards=[0,2,4,5]})
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:21 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: A♦, Q♣, 7♣, 6♠
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.RESPONSE :: play OK (492ms)
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.REQUEST :: play({cards=[0,1,6,7]})
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: K♠, K♥, 3♥, 2♦
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.RESPONSE :: play OK (557ms)
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.REQUEST :: play({cards=[1,3,4,6]})
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:22 :: DEBUG :: BB.ENDPOINTS :: Playing 4 cards: J♠, 6♣, 6♦, 5♦
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.ENDPOINTS :: Return play() - same round
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.RESPONSE :: play OK (526ms)
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.REQUEST :: play({cards=[1]})
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.ENDPOINTS :: Init play()
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.ENDPOINTS :: Playing 1 cards: Q♠
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.RESPONSE :: play OK (290ms)
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.REQUEST :: menu()
+INFO - [G] 2026-12-09 18:00:23 :: DEBUG :: BB.ENDPOINTS :: Init menu()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Return menu()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.RESPONSE :: menu OK (534ms)
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.REQUEST :: start({deck="RED", stake="WHITE"})
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Init start()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Setting deck to: Red Deck (from enum: RED)
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Starting run with stake=1 (WHITE), seed=none
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Return start()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.RESPONSE :: start OK (507ms)
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.SERVER :: Client connected
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.REQUEST :: select()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Init select()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Selecting Small (Small Blind), chips required: ?
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.ENDPOINTS :: Return select()
+INFO - [G] 2026-12-09 18:00:24 :: DEBUG :: BB.RESPONSE :: select OK (218ms)
+AL lib: (EE) alc_cleanup: 1 device not closed

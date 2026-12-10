@@ -1,0 +1,11 @@
+{
+  "id": "balatro_rl_state",
+  "name": "Balatro RL State",
+  "author": ["balatro-rl"],
+  "description": "Adds an `rl` block to every BalatroBot game state: joker abilities, per-round joker targets, full deck, money income counters and round-end payout rows.",
+  "prefix": "rlstate",
+  "main_file": "rl_state.lua",
+  "priority": 10,
+  "version": "0.1.0",
+  "dependencies": ["Steamodded (>=1.~)", "balatrobot"]
+}

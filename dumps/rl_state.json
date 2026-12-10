@@ -1,0 +1,1955 @@
+{
+  "seed": "V237LFT1",
+  "ante_num": 1,
+  "won": false,
+  "deck": "RED",
+  "shop": {
+    "count": 2,
+    "limit": 2,
+    "cards": [
+      {
+        "id": 279,
+        "state": [],
+        "label": "Lusty Joker",
+        "set": "JOKER",
+        "modifier": {
+          "enhancement": "SUIT MULT"
+        },
+        "value": {
+          "effect": "Played cards with Heart suit give +3 Mult when scored"
+        },
+        "key": "j_lusty_joker",
+        "cost": {
+          "buy": 5,
+          "sell": 2
+        }
+      },
+      {
+        "id": 280,
+        "state": [],
+        "label": "Mercury",
+        "set": "PLANET",
+        "modifier": {
+          "enhancement": "HAND UPGRADE"
+        },
+        "value": {
+          "effect": "(lvl.1) Level up Pair +1 Mult and +15 chips"
+        },
+        "key": "c_mercury",
+        "cost": {
+          "buy": 3,
+          "sell": 1
+        }
+      }
+    ],
+    "highlighted_limit": 1
+  },
+  "round": {
+    "hands_left": 4,
+    "reroll_cost": 5,
+    "chips": 0,
+    "discards_left": 4,
+    "hands_played": 1,
+    "discards_used": 1
+  },
+  "consumables": {
+    "count": 0,
+    "limit": 2,
+    "cards": [],
+    "highlighted_limit": 1
+  },
+  "vouchers": {
+    "count": 1,
+    "limit": 1,
+    "cards": [
+      {
+        "id": 281,
+        "state": [],
+        "label": "Wasteful",
+        "set": "VOUCHER",
+        "modifier": [],
+        "value": {
+          "effect": "Permanently gain +1 discard each round"
+        },
+        "key": "v_wasteful",
+        "cost": {
+          "buy": 10,
+          "sell": 5
+        }
+      }
+    ],
+    "highlighted_limit": 1
+  },
+  "rl": {
+    "jokers": [
+      {
+        "debuff": false,
+        "key": "j_mail",
+        "ability": {
+          "extra": 5,
+          "x_chips": 1,
+          "repetitions": 0,
+          "mult": 0,
+          "perma_blind_size": 0,
+          "h_x_chips": 1,
+          "perma_mult": 0,
+          "order": 83,
+          "perma_h_x_blind_size": 0,
+          "h_dollars": 0,
+          "set": "Joker",
+          "perma_p_dollars": 0,
+          "extra_value": 0,
+          "perma_bonus": 0,
+          "p_dollars": 0,
+          "perma_x_mult": 0,
+          "perma_h_chips": 0,
+          "perma_score": 0,
+          "h_mult": 0,
+          "card_limit": 0,
+          "perma_h_x_mult": 0,
+          "perma_h_dollars": 0,
+          "t_mult": 0,
+          "perma_h_score": 0,
+          "perma_repetitions": 0,
+          "extra_slots_used": 0,
+          "perma_h_x_score": 0,
+          "perma_x_score": 0,
+          "perma_h_mult": 0,
+          "hands_played_at_create": 0,
+          "h_size": 0,
+          "d_size": 0,
+          "perma_x_blind_size": 0,
+          "perma_h_blind_size": 0,
+          "perma_x_chips": 0,
+          "perma_h_x_chips": 0,
+          "bonus": 0,
+          "x_mult": 1,
+          "h_x_mult": 0,
+          "type": "",
+          "t_chips": 0,
+          "name": "Mail-In Rebate",
+          "h_chips": 0
+        }
+      }
+    ],
+    "version": 1,
+    "round_hands": 4,
+    "deck": [
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "2"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "3"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "4"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "5"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "6"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "7"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "8"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "9"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "A"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "J"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "K"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "Q"
+      },
+      {
+        "suit": "C",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "T"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "2"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "3"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "4"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "5"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "6"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "7"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "8"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "9"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "A"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "J"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "K"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "Q"
+      },
+      {
+        "suit": "D",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "T"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "2"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "3"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "4"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "5"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "6"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "7"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "8"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "9"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "A"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "J"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "K"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "Q"
+      },
+      {
+        "suit": "H",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "T"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "2"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "3"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "4"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "5"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "6"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "7"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "8"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "9"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "A"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "J"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "K"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "Q"
+      },
+      {
+        "suit": "S",
+        "enhancement": "c_base",
+        "debuff": false,
+        "rank": "T"
+      }
+    ],
+    "interest_amount": 1,
+    "money_per_hand": 1,
+    "dollars": 16,
+    "last_eval": {
+      "income_before": 11,
+      "rows": [
+        {
+          "name": "blind1",
+          "dollars": 3
+        },
+        {
+          "name": "hands",
+          "dollars": 3
+        },
+        {
+          "name": "interest",
+          "dollars": 1
+        }
+      ],
+      "loss_before": 0,
+      "seq": 2,
+      "saved": false
+    },
+    "income_total": 18,
+    "no_interest": false,
+    "eval_seq": 2,
+    "targets": {
+      "idol_rank": "J",
+      "castle_suit": "H",
+      "ancient_suit": "H",
+      "idol_suit": "C",
+      "mail_rank": "5"
+    },
+    "money_per_discard": 0,
+    "planets_used": 0,
+    "probabilities_normal": 1,
+    "loss_total": 0,
+    "blind": {
+      "boss": false,
+      "dollars": 0,
+      "name": "",
+      "disabled": false
+    },
+    "ready": true,
+    "interest_cap": 25,
+    "hand_size": 8,
+    "round_discards": 4
+  },
+  "stake": "WHITE",
+  "hand": {
+    "count": 0,
+    "limit": 8,
+    "cards": [],
+    "highlighted_limit": 5
+  },
+  "packs": {
+    "count": 2,
+    "limit": 2,
+    "cards": [
+      {
+        "id": 282,
+        "state": [],
+        "label": "Buffoon Pack",
+        "set": "BOOSTER",
+        "modifier": [],
+        "value": {
+          "effect": "Choose 1 of up to 2 Joker cards"
+        },
+        "key": "p_buffoon_normal_2",
+        "cost": {
+          "buy": 4,
+          "sell": 2
+        }
+      },
+      {
+        "id": 283,
+        "state": [],
+        "label": "Jumbo Arcana Pack",
+        "set": "BOOSTER",
+        "modifier": [],
+        "value": {
+          "effect": "Choose 1 of up to 5 Tarot cards to be used immediately"
+        },
+        "key": "p_arcana_jumbo_1",
+        "cost": {
+          "buy": 6,
+          "sell": 3
+        }
+      }
+    ],
+    "highlighted_limit": 1
+  },
+  "jokers": {
+    "count": 1,
+    "limit": 5,
+    "cards": [
+      {
+        "id": 278,
+        "state": [],
+        "label": "Mail-In Rebate",
+        "set": "JOKER",
+        "modifier": [],
+        "value": {
+          "effect": "Earn $5 for each discarded 5, rank changes every round"
+        },
+        "key": "j_mail",
+        "cost": {
+          "buy": 4,
+          "sell": 2
+        }
+      }
+    ],
+    "highlighted_limit": 1
+  },
+  "used_vouchers": [],
+  "hands": {
+    "Flush House": {
+      "order": 2,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "D_7",
+          true
+        ],
+        [
+          "D_7",
+          true
+        ],
+        [
+          "D_7",
+          true
+        ],
+        [
+          "D_4",
+          true
+        ],
+        [
+          "D_4",
+          true
+        ]
+      ],
+      "chips": 140,
+      "level": 1,
+      "mult": 14
+    },
+    "Full House": {
+      "order": 6,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "H_K",
+          true
+        ],
+        [
+          "C_K",
+          true
+        ],
+        [
+          "D_K",
+          true
+        ],
+        [
+          "S_2",
+          true
+        ],
+        [
+          "D_2",
+          true
+        ]
+      ],
+      "chips": 40,
+      "level": 1,
+      "mult": 4
+    },
+    "Flush": {
+      "order": 7,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "H_A",
+          true
+        ],
+        [
+          "H_K",
+          true
+        ],
+        [
+          "H_T",
+          true
+        ],
+        [
+          "H_5",
+          true
+        ],
+        [
+          "H_4",
+          true
+        ]
+      ],
+      "chips": 35,
+      "level": 1,
+      "mult": 4
+    },
+    "Pair": {
+      "order": 11,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_K",
+          false
+        ],
+        [
+          "S_9",
+          true
+        ],
+        [
+          "D_9",
+          true
+        ],
+        [
+          "H_6",
+          false
+        ],
+        [
+          "D_3",
+          false
+        ]
+      ],
+      "chips": 10,
+      "level": 1,
+      "mult": 2
+    },
+    "Four of a Kind": {
+      "order": 5,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_J",
+          true
+        ],
+        [
+          "H_J",
+          true
+        ],
+        [
+          "C_J",
+          true
+        ],
+        [
+          "D_J",
+          true
+        ],
+        [
+          "C_3",
+          false
+        ]
+      ],
+      "chips": 60,
+      "level": 1,
+      "mult": 7
+    },
+    "Straight Flush": {
+      "order": 4,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_Q",
+          true
+        ],
+        [
+          "S_J",
+          true
+        ],
+        [
+          "S_T",
+          true
+        ],
+        [
+          "S_9",
+          true
+        ],
+        [
+          "S_8",
+          true
+        ]
+      ],
+      "chips": 100,
+      "level": 1,
+      "mult": 8
+    },
+    "Straight": {
+      "order": 8,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "D_J",
+          true
+        ],
+        [
+          "C_T",
+          true
+        ],
+        [
+          "C_9",
+          true
+        ],
+        [
+          "S_8",
+          true
+        ],
+        [
+          "H_7",
+          true
+        ]
+      ],
+      "chips": 30,
+      "level": 1,
+      "mult": 4
+    },
+    "Three of a Kind": {
+      "order": 9,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_T",
+          true
+        ],
+        [
+          "C_T",
+          true
+        ],
+        [
+          "D_T",
+          true
+        ],
+        [
+          "H_6",
+          false
+        ],
+        [
+          "D_5",
+          false
+        ]
+      ],
+      "chips": 30,
+      "level": 1,
+      "mult": 3
+    },
+    "Flush Five": {
+      "order": 1,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_A",
+          true
+        ],
+        [
+          "S_A",
+          true
+        ],
+        [
+          "S_A",
+          true
+        ],
+        [
+          "S_A",
+          true
+        ],
+        [
+          "S_A",
+          true
+        ]
+      ],
+      "chips": 160,
+      "level": 1,
+      "mult": 16
+    },
+    "Two Pair": {
+      "order": 10,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "H_A",
+          true
+        ],
+        [
+          "D_A",
+          true
+        ],
+        [
+          "C_Q",
+          false
+        ],
+        [
+          "H_4",
+          true
+        ],
+        [
+          "C_4",
+          true
+        ]
+      ],
+      "chips": 20,
+      "level": 1,
+      "mult": 2
+    },
+    "Five of a Kind": {
+      "order": 3,
+      "played": 0,
+      "played_this_round": 0,
+      "example": [
+        [
+          "S_A",
+          true
+        ],
+        [
+          "H_A",
+          true
+        ],
+        [
+          "H_A",
+          true
+        ],
+        [
+          "C_A",
+          true
+        ],
+        [
+          "D_A",
+          true
+        ]
+      ],
+      "chips": 120,
+      "level": 1,
+      "mult": 12
+    },
+    "High Card": {
+      "order": 12,
+      "played": 1,
+      "played_this_round": 1,
+      "example": [
+        [
+          "S_A",
+          true
+        ],
+        [
+          "D_Q",
+          false
+        ],
+        [
+          "D_9",
+          false
+        ],
+        [
+          "C_4",
+          false
+        ],
+        [
+          "D_3",
+          false
+        ]
+      ],
+      "chips": 5,
+      "level": 1,
+      "mult": 1
+    }
+  },
+  "money": 16,
+  "state": "SHOP",
+  "round_num": 1,
+  "cards": {
+    "count": 52,
+    "limit": 52,
+    "cards": [
+      {
+        "id": 269,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "6",
+          "effect": "+6 chips",
+          "suit": "S"
+        },
+        "key": "S_6",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 251,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "T",
+          "effect": "+10 chips",
+          "suit": "D"
+        },
+        "key": "D_T",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 243,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "6",
+          "effect": "+6 chips",
+          "suit": "D"
+        },
+        "key": "D_6",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 250,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "Q",
+          "effect": "+10 chips",
+          "suit": "D"
+        },
+        "key": "D_Q",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 228,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "4",
+          "effect": "+4 chips",
+          "suit": "C"
+        },
+        "key": "C_4",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 265,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "2",
+          "effect": "+2 chips",
+          "suit": "S"
+        },
+        "key": "S_2",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 273,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "A",
+          "effect": "+11 chips",
+          "suit": "S"
+        },
+        "key": "S_A",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 238,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "T",
+          "effect": "+10 chips",
+          "suit": "C"
+        },
+        "key": "C_T",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 277,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "T",
+          "effect": "+10 chips",
+          "suit": "S"
+        },
+        "key": "S_T",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 232,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "8",
+          "effect": "+8 chips",
+          "suit": "C"
+        },
+        "key": "C_8",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 247,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "A",
+          "effect": "+11 chips",
+          "suit": "D"
+        },
+        "key": "D_A",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 236,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "K",
+          "effect": "+10 chips",
+          "suit": "C"
+        },
+        "key": "C_K",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 260,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "A",
+          "effect": "+11 chips",
+          "suit": "H"
+        },
+        "key": "H_A",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 262,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "K",
+          "effect": "+10 chips",
+          "suit": "H"
+        },
+        "key": "H_K",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 271,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "8",
+          "effect": "+8 chips",
+          "suit": "S"
+        },
+        "key": "S_8",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 264,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "T",
+          "effect": "+10 chips",
+          "suit": "H"
+        },
+        "key": "H_T",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 227,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "3",
+          "effect": "+3 chips",
+          "suit": "C"
+        },
+        "key": "C_3",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 255,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "5",
+          "effect": "+5 chips",
+          "suit": "H"
+        },
+        "key": "H_5",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 246,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "9",
+          "effect": "+9 chips",
+          "suit": "D"
+        },
+        "key": "D_9",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 248,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "J",
+          "effect": "+10 chips",
+          "suit": "D"
+        },
+        "key": "D_J",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 270,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "7",
+          "effect": "+7 chips",
+          "suit": "S"
+        },
+        "key": "S_7",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 267,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "4",
+          "effect": "+4 chips",
+          "suit": "S"
+        },
+        "key": "S_4",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 249,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "K",
+          "effect": "+10 chips",
+          "suit": "D"
+        },
+        "key": "D_K",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 241,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "4",
+          "effect": "+4 chips",
+          "suit": "D"
+        },
+        "key": "D_4",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 245,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "8",
+          "effect": "+8 chips",
+          "suit": "D"
+        },
+        "key": "D_8",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 263,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "Q",
+          "effect": "+10 chips",
+          "suit": "H"
+        },
+        "key": "H_Q",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 242,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "5",
+          "effect": "+5 chips",
+          "suit": "D"
+        },
+        "key": "D_5",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 254,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "4",
+          "effect": "+4 chips",
+          "suit": "H"
+        },
+        "key": "H_4",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 275,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "K",
+          "effect": "+10 chips",
+          "suit": "S"
+        },
+        "key": "S_K",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 258,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "8",
+          "effect": "+8 chips",
+          "suit": "H"
+        },
+        "key": "H_8",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 253,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "3",
+          "effect": "+3 chips",
+          "suit": "H"
+        },
+        "key": "H_3",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 268,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "5",
+          "effect": "+5 chips",
+          "suit": "S"
+        },
+        "key": "S_5",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 231,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "7",
+          "effect": "+7 chips",
+          "suit": "C"
+        },
+        "key": "C_7",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 244,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "7",
+          "effect": "+7 chips",
+          "suit": "D"
+        },
+        "key": "D_7",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 230,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "6",
+          "effect": "+6 chips",
+          "suit": "C"
+        },
+        "key": "C_6",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 252,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "2",
+          "effect": "+2 chips",
+          "suit": "H"
+        },
+        "key": "H_2",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 233,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "9",
+          "effect": "+9 chips",
+          "suit": "C"
+        },
+        "key": "C_9",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 226,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "2",
+          "effect": "+2 chips",
+          "suit": "C"
+        },
+        "key": "C_2",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 239,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "2",
+          "effect": "+2 chips",
+          "suit": "D"
+        },
+        "key": "D_2",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 259,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "9",
+          "effect": "+9 chips",
+          "suit": "H"
+        },
+        "key": "H_9",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 257,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "7",
+          "effect": "+7 chips",
+          "suit": "H"
+        },
+        "key": "H_7",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 274,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "J",
+          "effect": "+10 chips",
+          "suit": "S"
+        },
+        "key": "S_J",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 256,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "6",
+          "effect": "+6 chips",
+          "suit": "H"
+        },
+        "key": "H_6",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 240,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "3",
+          "effect": "+3 chips",
+          "suit": "D"
+        },
+        "key": "D_3",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 272,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "9",
+          "effect": "+9 chips",
+          "suit": "S"
+        },
+        "key": "S_9",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 237,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "Q",
+          "effect": "+10 chips",
+          "suit": "C"
+        },
+        "key": "C_Q",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 276,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "Q",
+          "effect": "+10 chips",
+          "suit": "S"
+        },
+        "key": "S_Q",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 266,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "3",
+          "effect": "+3 chips",
+          "suit": "S"
+        },
+        "key": "S_3",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 261,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "J",
+          "effect": "+10 chips",
+          "suit": "H"
+        },
+        "key": "H_J",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 235,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "J",
+          "effect": "+10 chips",
+          "suit": "C"
+        },
+        "key": "C_J",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 234,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "A",
+          "effect": "+11 chips",
+          "suit": "C"
+        },
+        "key": "C_A",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      },
+      {
+        "id": 229,
+        "state": {
+          "hidden": true
+        },
+        "label": "Base Card",
+        "set": "DEFAULT",
+        "modifier": [],
+        "value": {
+          "rank": "5",
+          "effect": "+5 chips",
+          "suit": "C"
+        },
+        "key": "C_5",
+        "cost": {
+          "buy": 1,
+          "sell": 1
+        }
+      }
+    ],
+    "highlighted_limit": 5
+  },
+  "blinds": {
+    "boss": {
+      "tag_effect": "",
+      "status": "UPCOMING",
+      "name": "The Window",
+      "type": "BOSS",
+      "tag_name": "",
+      "effect": "All Diamond cards are debuffed",
+      "score": 600
+    },
+    "small": {
+      "tag_effect": "Next base edition shop Joker is free and becomes Foil",
+      "status": "DEFEATED",
+      "name": "Small Blind",
+      "type": "SMALL",
+      "tag_name": "Foil Tag",
+      "effect": "",
+      "score": 300
+    },
+    "big": {
+      "tag_effect": "Rerolls in next shop start at $0",
+      "status": "UPCOMING",
+      "name": "Big Blind",
+      "type": "BIG",
+      "tag_name": "D6 Tag",
+      "effect": "",
+      "score": 450
+    }
+  }
+}
