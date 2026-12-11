@@ -92,12 +92,10 @@ def test_earned_excludes_static_joker_rows():
     assert M.earned_money(start, end) == 6
 
 
-def test_earned_none_when_stale_saved_or_missing():
+def test_earned_none_when_stale_or_missing():
     start = {"income_total": 0.0, "eval_seq": 3}
     ev = {"seq": 3, "income_before": 5, "rows": [], "saved": False}
     assert M.earned_money(start, {"rl": {"last_eval": ev}}) is None  # not a new evaluation
-    ev = dict(ev, seq=4, saved=True)
-    assert M.earned_money(start, {"rl": {"last_eval": ev}}) is None  # Mr. Bones
     assert M.earned_money(None, {"rl": {"last_eval": ev}}) is None
     assert M.earned_money(start, {}) is None
 

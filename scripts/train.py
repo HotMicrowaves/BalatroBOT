@@ -13,6 +13,9 @@
     # several game instances, one per port (each started with `uvx balatrobot serve --port N`)
     uv run python scripts/train.py --ports 12346 12347 12348
 
+    # econ scenario: one random blind (ante 1-3) per episode, 1 economy joker + 2-4 random ones
+    uv run python scripts/train.py --sim --scenario econ --n-envs 12 --timesteps 50000000 --run-name econ_v1
+
     # continue from a checkpoint
     uv run python scripts/train.py --resume runs/live_v1/checkpoints/ppo_20000_steps.zip --run-name live_v1b
 
@@ -32,6 +35,7 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv
 
 from balatro_rl import BalatroClient, BalatroEnv, FakeBalatroClient
+from balatro_rl.jokers import BANNED_JOKERS, JOKER_KEYS
 from balatro_rl.money import MONEY_JOKERS
 
 
@@ -44,7 +48,10 @@ class EpisodeStats(BaseCallback):
     * per episode, over the last `window` finished runs (like SB3's ep_rew_mean):
       balatro/blinds_beaten_mean, blinds_beaten_max, ante_mean
     * per blind, over the blinds that ended during this rollout:
-      balatro/{small,big,boss}/cleared, died, clear_rate, money_ratio
+      balatro/{small,big,boss}/cleared, died, died_unbeatable, clear_rate, money_ratio,
+      under_ev_rate (share of clears that got the under-expected-value penalty)
+      (died_unbeatable: lost a blind the engine's optimistic ceiling says couldn't be
+      beaten, not penalized; clear_rate leaves those out)
     """
 
     TYPES = ("SMALL", "BIG", "BOSS")
@@ -57,6 +64,8 @@ class EpisodeStats(BaseCallback):
     def _reset_blinds(self) -> None:
         self.cleared = {t: 0 for t in self.TYPES}
         self.died = {t: 0 for t in self.TYPES}
+        self.unbeatable = {t: 0 for t in self.TYPES}
+        self.under_ev = {t: 0 for t in self.TYPES}
         self.money_ratio: dict[str, list[float]] = {t: [] for t in self.TYPES}
 
     def _on_step(self) -> bool:
@@ -67,7 +76,10 @@ class EpisodeStats(BaseCallback):
                 if br.get("outcome") == "cleared":
                     self.cleared[t] += 1
                     self.money_ratio[t].append(float(br.get("money_ratio") or 0))
-                else:  # died, or saved by Mr. Bones
+                    self.under_ev[t] += bool(br.get("under_ev_penalty"))
+                elif br.get("outcome") == "died_unbeatable":
+                    self.unbeatable[t] += 1
+                else:
                     self.died[t] += 1
             if done:
                 self.episodes.append((int(info.get("blinds_beaten") or 0), int(info.get("ante") or 0)))
@@ -81,19 +93,24 @@ class EpisodeStats(BaseCallback):
             self.logger.record("balatro/ante_mean", float(np.mean([a for _, a in self.episodes])))
         for t in self.TYPES:
             n = self.cleared[t] + self.died[t]
-            if n == 0:
+            if n + self.unbeatable[t] == 0:
                 continue  # no blind of this type ended this rollout: log nothing rather than a stale value
             name = t.lower()
             self.logger.record(f"balatro/{name}/cleared", self.cleared[t])
             self.logger.record(f"balatro/{name}/died", self.died[t])
-            self.logger.record(f"balatro/{name}/clear_rate", self.cleared[t] / n)
+            self.logger.record(f"balatro/{name}/died_unbeatable", self.unbeatable[t])
+            if n:
+                self.logger.record(f"balatro/{name}/clear_rate", self.cleared[t] / n)
             if self.money_ratio[t]:
                 self.logger.record(f"balatro/{name}/money_ratio", float(np.mean(self.money_ratio[t])))
+                if t != "BOSS":
+                    self.logger.record(f"balatro/{name}/under_ev_rate", self.under_ev[t] / self.cleared[t])
         self._reset_blinds()
 
 
 def joker_pool(args) -> list[str]:
-    pool = list(args.joker_pool or MONEY_JOKERS)
+    default = JOKER_KEYS if args.scenario else MONEY_JOKERS
+    pool = [k for k in (args.joker_pool or default) if k not in BANNED_JOKERS]
     if args.sim:  # the engine only implements some jokers; drop the rest so none sit idle
         from balatro_rl.sim import SimBalatroClient
         from balatro_rl.sim import IDLE_WITHOUT_SHOP
@@ -114,10 +131,13 @@ def make_env_fn(args, rank: int):
         env = BalatroEnv(
             client, deck=args.deck, stake=args.stake, max_steps=args.max_steps,
             start_jokers=args.start_jokers,
-            joker_pool=joker_pool(args) if args.n_random_jokers else None,
+            joker_pool=joker_pool(args) if (args.n_random_jokers or args.scenario) else None,
             n_random_jokers=args.n_random_jokers,
             death_penalty=args.death_penalty, money_weight=args.money_weight,
             discard_penalty=args.discard_penalty, boss_money_weight=args.boss_money_weight,
+            under_ev_weight=args.under_ev_weight, under_ev_threshold=args.under_ev_threshold,
+            unbeatable_check=not args.no_unbeatable_check,
+            scenario=args.scenario, scenario_max_ante=args.scenario_max_ante,
         )
         return Monitor(env, info_keywords=("blinds_beaten", "ante"))
 
@@ -147,6 +167,15 @@ def main() -> None:
     p.add_argument("--money-weight", type=float, default=2.0)
     p.add_argument("--discard-penalty", type=float, default=0.2)
     p.add_argument("--boss-money-weight", type=float, default=0.1)
+    p.add_argument("--under-ev-weight", type=float, default=3.0,
+                   help="worst-case penalty when a small/big blind earns under its expected money ratio")
+    p.add_argument("--under-ev-threshold", type=float, default=0.15,
+                   help="expected money ratio when no economy joker from ECON_EV_THRESHOLDS is held")
+    p.add_argument("--no-unbeatable-check", action="store_true",
+                   help="always apply the death penalty, even for blinds the sim says were unbeatable")
+    p.add_argument("--scenario", choices=["econ"], default=None,
+                   help="--sim only: econ = one random blind per episode with 1 economy joker + 2-4 random ones")
+    p.add_argument("--scenario-max-ante", type=int, default=3)
     p.add_argument("--timesteps", type=int, default=100_000)
     p.add_argument("--run-name", default="ppo")
     p.add_argument("--runs-dir", default="runs")

@@ -7,10 +7,10 @@ including the `rl` block the companion mod adds, so `BalatroEnv` runs on it unch
 Build the engine bridge once (needs Rust):  uv run maturin develop --release -m sim/Cargo.toml
 
 Engine coverage (balatro-rs): real scoring, enhancements/editions/seals, boss blinds,
-113/150 jokers (`implemented_keys`), White Stake rules with 4 discards (like Red Deck).
-Missing: other decks and stakes, skip tags, 37 jokers (Blueprint, Brainstorm, Mr. Bones, ...).
-`add` refuses jokers the engine doesn't implement, so they never sit in the observation
-doing nothing.
+140/150 jokers (`implemented_keys`), White Stake rules with 4 discards (like Red Deck).
+Missing: other decks and stakes, skip tags, 10 jokers (Blueprint, Brainstorm, Credit Card, ...).
+`add` refuses jokers the engine doesn't implement and the banned ones (Matador, Mr. Bones),
+so they never sit in the observation doing nothing.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ import warnings
 import zlib
 
 from .client import BadRequest, InvalidState, NotAllowed
+from .jokers import BANNED_JOKERS
 from .money import JOKER_DEFAULTS
 from .sim_jokers import ENGINE_TO_KEY, KEY_TO_ENGINE
 
@@ -44,10 +45,14 @@ HAND_NAMES = {"HighCard": "High Card", "OnePair": "Pair", "TwoPair": "Two Pair",
               "FullHouse": "Full House", "FourOfAKind": "Four of a Kind", "StraightFlush": "Straight Flush",
               "RoyalFlush": "Straight Flush", "FiveOfAKind": "Five of a Kind", "FlushHouse": "Flush House",
               "FlushFive": "Flush Five"}
-# Implemented, but they need the shop, planets, skips or selling to do anything,
-# none of which this env uses, so the random joker pool leaves them out.
+# Implemented, but they need the shop, planets, consumables, skips or selling to do
+# anything, or only pay interest (left out of the reward), so the random joker pool
+# leaves them out.
 IDLE_WITHOUT_SHOP = {"j_ring_master", "j_throwback", "j_constellation", "j_hologram",
-                     "j_satellite", "j_egg", "j_gift"}
+                     "j_satellite", "j_egg", "j_gift", "j_luchador", "j_to_the_moon",
+                     "j_sixth_sense", "j_fortune_teller", "j_red_card", "j_flash", "j_campfire",
+                     "j_cartomancer", "j_vagabond", "j_superposition", "j_seance", "j_8_ball",
+                     "j_hallucination"}
 FINAL_BOSSES = {"AmberAcorn", "CeruleanBell", "CrimsonHeart", "VerdantLeaf", "VioletVessel"}
 
 
@@ -201,8 +206,8 @@ class SimBalatroClient:
                 targets["idol_rank"], targets["idol_suit"] = RANK.get(sel_val[0]), SUIT.get(sel_val[1])
             elif key == "j_todo_list" and sel_name == "Hand":
                 ability.setdefault("extra", {})["poker_hand"] = HAND_NAMES.get(sel_val, sel_val)
-            if key == "j_selzer":  # hands of retriggers left
-                ability["extra"] = max(10 - int(jstate.get("counter") or 0), 0)
+            if key == "j_selzer":  # hands of retriggers left (house rule: 8)
+                ability["extra"] = max(8 - int(jstate.get("counter") or 0), 0)
             jokers_rl.append({"key": key, "ability": ability, "debuff": False})
 
         plays_max, discards_max = info["plays_per_round"], info["discards_per_round"]
@@ -266,7 +271,7 @@ class SimBalatroClient:
             "seq": self.eval_seq, "income_before": self.income_total, "loss_before": 0,
             "rows": [{"name": "blind1", "dollars": base}, {"name": "hands", "dollars": hands},
                      {"name": "interest", "dollars": interest}, *joker_rows],
-            "saved": False,  # Mr. Bones isn't in balatro-rs
+            "saved": False,  # Mr. Bones is banned
         }
 
     def _act(self, fn, *args) -> dict:
@@ -350,18 +355,41 @@ class SimBalatroClient:
         self._require("SMODS_BOOSTER_OPENED")
         return self._act(self.sim.do_kind, "SkipPack")
 
-    def add(self, key: str, **kwargs) -> dict:
-        self._require("SELECTING_HAND", "SHOP", "ROUND_EVAL")
+    def _engine_joker(self, key: str) -> tuple[str, str | None]:
         name = KEY_TO_ENGINE.get(key)
-        if name is None or key not in self.implemented_keys():
-            raise NotAllowed(-32003, f"{key} is not implemented in balatro-rs")
+        if name is None or key not in self.implemented_keys() or key in BANNED_JOKERS:
+            raise NotAllowed(-32003, f"{key} is not implemented in balatro-rs (or banned)")
         selector = None
         if key == "j_mail":
             selector = json.dumps({"Value": self.rng.choice(list(RANK_TO_ENGINE.values()))})
         elif key == "j_castle":
             selector = json.dumps({"Suit": self.rng.choice(list(SUIT))})
+        return name, selector
+
+    def add(self, key: str, **kwargs) -> dict:
+        self._require("SELECTING_HAND", "SHOP", "ROUND_EVAL")
+        name, selector = self._engine_joker(key)
         try:
             self.sim.add_joker(name, selector)
         except ValueError as e:
             raise NotAllowed(-32003, str(e)) from None
         return self._snapshot()
+
+    # ------------------------------------------------------------ sim-only extras
+    def setup_blind(self, ante: int, blind: str, jokers: list[str]) -> dict:
+        """Scenario setup at BLIND_SELECT: make `blind` (SMALL/BIG/BOSS) of `ante` the next
+        blind and replace the jokers, before the blind is selected (so on-select jokers act)."""
+        self._require("BLIND_SELECT")
+        engine = [self._engine_joker(k) for k in jokers]
+        try:
+            self.sim.setup_blind(int(ante), blind.title(), engine)
+        except ValueError as e:
+            raise NotAllowed(-32003, str(e)) from None
+        return self._snapshot()
+
+    def blind_ceiling(self, deals: int = 8) -> int | None:
+        """Optimistic best total score for the current blind, from when it was selected."""
+        try:
+            return int(self.sim.blind_ceiling(deals))
+        except ValueError:
+            return None

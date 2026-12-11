@@ -6,6 +6,7 @@ from gymnasium.utils.env_checker import check_env
 
 from balatro_rl import BalatroEnv, FakeBalatroClient
 from balatro_rl import encoding as E
+from balatro_rl import state as S
 from balatro_rl.fake import evaluate, _card
 
 
@@ -14,9 +15,9 @@ def make_env(**kw):
 
 
 def test_action_space_size():
-    assert E.N_COMBOS == 218
-    assert E.N_ACTIONS == 436
-    for a in (0, 217, 218, 435):
+    assert E.N_COMBOS == 4943
+    assert E.N_ACTIONS == 9886
+    for a in (0, 4942, 4943, 9885):
         kind, cards = E.decode_action(a)
         assert E.encode_action(kind, cards) == a
 
@@ -30,7 +31,7 @@ def test_reset_lands_on_hand_decision():
     obs, info = env.reset()
     assert info["phase"] == "SELECTING_HAND"
     assert obs.shape == (E.OBS_SIZE,) and obs.dtype == np.float32
-    assert info["action_mask"].sum() == 2 * E.N_COMBOS  # 8 cards, can play and discard
+    assert info["action_mask"].sum() == 2 * 218  # 8 cards (218 subsets), can play and discard
 
 
 def test_mask_respects_short_hand_and_no_discards():
@@ -162,8 +163,8 @@ def test_live_dump_encodes():
     s = json.loads(p.read_text())
     obs = E.encode_observation(s)
     assert obs.min() >= 0 and obs.max() <= 1
-    assert E.action_mask(s).sum() == 2 * E.N_COMBOS
-    from balatro_rl import state as S
+    n = min(len(S.hand_cards(s)), E.MAX_HAND)
+    assert E.action_mask(s).sum() == 2 * sum(math.comb(n, k) for k in range(1, 6))
     assert S.blind_target(s) > 0 and len(S.hand_cards(s)) > 0
 
 
@@ -189,3 +190,23 @@ def test_blind_result_only_on_the_step_the_blind_ends():
     assert info["blind_result"]["outcome"] == "cleared"
     _, _, _, _, info = env.step(E.encode_action(E.DISCARD, (0,)))
     assert info["blind_result"] is None and info["last_blind"]["outcome"] == "cleared"
+
+
+def test_fifteen_card_hand_fully_selectable():
+    spec = [(r, "H") for r in "23456789TJQKA"] + [("A", "S"), ("2", "S"), ("3", "C")]
+    cards = [_card(r, su, i) for i, (r, su) in enumerate(spec)]
+    state = {"state": "SELECTING_HAND", "hand": {"cards": cards},
+             "round": {"hands_left": 1, "discards_left": 1}}
+    order = E.hand_order(state)
+    assert len(order) == 15 and 14 not in order  # the weakest card (2S) is dropped
+    assert E.action_mask(state).sum() == E.N_ACTIONS
+
+
+def test_undrawn_deck_counts():
+    spec = [("A", "S"), ("A", "H"), ("2", "S")]
+    state = {"state": "SELECTING_HAND", "hand": {"cards": []},
+             "cards": {"cards": [_card(r, su, i) for i, (r, su) in enumerate(spec)]}}
+    obs = E.encode_observation(state)
+    d = E.OBS_SIZE - E.DECK_FEATURES
+    assert obs[d + E.RANKS.index("A")] == 0.5 and obs[d + E.RANKS.index("2")] == 0.25
+    assert math.isclose(obs[d + len(E.RANKS) + E.SUITS.index("S")], 2 / 13, rel_tol=1e-6)

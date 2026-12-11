@@ -27,6 +27,8 @@ def main() -> None:
     p.add_argument("--stake", default="WHITE")
     p.add_argument("--stochastic", action="store_true", help="sample actions instead of taking the argmax")
     p.add_argument("--seed", type=int, default=12345)
+    p.add_argument("--scenario", choices=["econ"], default=None, help="--sim only, as in train.py")
+    p.add_argument("--scenario-max-ante", type=int, default=3)
     args = p.parse_args()
 
     if args.sim:
@@ -36,7 +38,14 @@ def main() -> None:
         client = FakeBalatroClient(seed=args.seed)
     else:
         client = BalatroClient(args.url)
-    env = BalatroEnv(client, deck=args.deck, stake=args.stake)
+    pool = None
+    if args.scenario:
+        from balatro_rl.jokers import BANNED_JOKERS, JOKER_KEYS
+        from balatro_rl.sim import IDLE_WITHOUT_SHOP, SimBalatroClient
+        pool = [k for k in JOKER_KEYS if k in SimBalatroClient.implemented_keys()
+                and k not in IDLE_WITHOUT_SHOP and k not in BANNED_JOKERS]
+    env = BalatroEnv(client, deck=args.deck, stake=args.stake, joker_pool=pool,
+                     scenario=args.scenario, scenario_max_ante=args.scenario_max_ante)
     rng = np.random.default_rng(args.seed)
 
     model = None
@@ -45,6 +54,7 @@ def main() -> None:
         model = MaskablePPO.load(args.model)
 
     returns, blinds, antes, wins = [], [], [], 0
+    results: list[dict] = []
     for ep in range(args.episodes):
         obs, info = env.reset()
         total, done = 0.0, False
@@ -57,6 +67,8 @@ def main() -> None:
                 action = int(action)
             obs, r, term, trunc, info = env.step(action)
             total += r
+            if info.get("blind_result"):
+                results.append(info["blind_result"])
             done = term or trunc
         returns.append(total)
         blinds.append(info["blinds_beaten"])
@@ -71,6 +83,16 @@ def main() -> None:
     print(f"  blinds beaten mean {np.mean(blinds):.2f}  max {np.max(blinds)}")
     print(f"  ante reached  mean {np.mean(antes):.2f}  max {np.max(antes)}")
     print(f"  wins          {wins}")
+    for t in ("SMALL", "BIG", "BOSS"):
+        rs = [r for r in results if r["type"] == t]
+        if not rs:
+            continue
+        cleared = [r for r in rs if r["outcome"] == "cleared"]
+        unbeat = sum(r["outcome"] == "died_unbeatable" for r in rs)
+        beatable = len(rs) - unbeat
+        ratio = np.mean([r["money_ratio"] for r in cleared]) if cleared else float("nan")
+        print(f"  {t.lower():5}  blinds {len(rs):4}  clear rate {len(cleared) / max(beatable, 1):.2f} "
+              f"(unbeatable {unbeat})  money ratio {ratio:.2f}")
 
 
 if __name__ == "__main__":

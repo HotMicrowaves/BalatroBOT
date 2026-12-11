@@ -193,8 +193,10 @@ def test_round_end_joker_rows_static_excluded_delayed_grat_counted():
 
 def test_new_engine_jokers_are_offered():
     keys = SimBalatroClient.implemented_keys()
-    assert len(keys) == 113
-    assert {"j_todo_list", "j_delayed_grat", "j_selzer", "j_idol", "j_ancient"} <= keys
+    assert len(keys) == 140
+    assert {"j_todo_list", "j_delayed_grat", "j_selzer", "j_idol", "j_ancient",
+            "j_turtle_bean", "j_juggler", "j_burglar", "j_dna", "j_hiker"} <= keys
+    assert "j_matador" not in keys and "j_mr_bones" not in keys
 
 
 def test_oops_doubles_reported_probability():
@@ -202,3 +204,71 @@ def test_oops_doubles_reported_probability():
     c.menu(); c.start(); c.select()
     assert c.gamestate()["rl"]["probabilities_normal"] == 1
     assert c.add("j_oops")["rl"]["probabilities_normal"] == 2
+
+
+def test_banned_jokers_refused():
+    c = SimBalatroClient(seed=0)
+    c.menu(); c.start(); c.select()
+    for key in ("j_matador", "j_mr_bones"):
+        with pytest.raises(NotAllowed):
+            c.add(key)
+
+
+def test_turtle_bean_and_seltzer_house_rules():
+    c = SimBalatroClient(seed=0)
+    c.menu(); c.start()
+    s = c.setup_blind(1, "SMALL", ["j_turtle_bean", "j_selzer"])
+    s = c.select()
+    assert s["hand"]["limit"] == 12 and len(S.hand_cards(s)) == 12
+    sel = next(j for j in s["rl"]["jokers"] if j["key"] == "j_selzer")
+    assert sel["ability"]["extra"] == 8
+
+
+def _scenario_env(seed=0, **kw):
+    from balatro_rl.jokers import BANNED_JOKERS, JOKER_KEYS
+    from balatro_rl.sim import IDLE_WITHOUT_SHOP
+    pool = [k for k in JOKER_KEYS if k in SimBalatroClient.implemented_keys()
+            and k not in IDLE_WITHOUT_SHOP and k not in BANNED_JOKERS]
+    return BalatroEnv(SimBalatroClient(seed=seed), joker_pool=pool, scenario="econ", **kw)
+
+
+def test_econ_scenario_one_blind_per_episode():
+    from balatro_rl.env import ECON_JOKERS
+    env = _scenario_env()
+    seen_antes, seen_types = set(), set()
+    for ep in range(30):
+        obs, info = env.reset(seed=ep)
+        s = env._state
+        keys = [j["key"] for j in s["jokers"]["cards"]]
+        assert sum(k in ECON_JOKERS for k in keys) == 1
+        assert 3 <= len(keys) <= 5
+        assert not set(keys) & {"j_matador", "j_mr_bones"}
+        seen_antes.add(s["ante_num"]); seen_types.add(env._blind.blind_type)
+        assert 1 <= s["ante_num"] <= 3
+        done, blinds = False, 0
+        while not done:
+            mask = info["action_mask"]
+            a = int(np.flatnonzero(mask)[0])
+            obs, r, term, trunc, info = env.step(a)
+            done = term or trunc
+            blinds += bool(info["blind_result"])
+        assert blinds == 1  # the episode is exactly one blind
+    assert seen_antes == {1, 2, 3} and seen_types == {"SMALL", "BIG", "BOSS"}
+
+
+def test_unbeatable_death_not_penalized():
+    env = _scenario_env(seed=1, death_penalty=-10.0)
+    env.reset(seed=1)
+    env.client.blind_ceiling = lambda deals=8: 0  # pretend no play could reach the target
+    env.client.sim.debug_set_score(0)
+    info = env._info()
+    rewards = []
+    done = False
+    while not done:
+        a = int(np.flatnonzero(info["action_mask"][: E.N_ACTIONS // 2])[-1])  # weakest plays
+        _, r, term, trunc, info = env.step(a)
+        rewards.append(r)
+        done = term or trunc
+    br = info["last_blind"]
+    if br["outcome"] != "cleared":
+        assert br["outcome"] == "died_unbeatable" and min(rewards) > -10

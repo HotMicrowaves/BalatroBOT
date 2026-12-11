@@ -1,5 +1,8 @@
 """All 150 vanilla joker keys, in BalatroBot's JokerKey order (from rpc.discover)."""
 
+# Banned in this project's ruleset (like the multiplayer PVP format): never given to the agent.
+BANNED_JOKERS = {"j_matador", "j_mr_bones"}
+
 JOKER_KEYS = [
     'j_joker', 'j_greedy_joker', 'j_lusty_joker', 'j_wrathful_joker', 'j_gluttenous_joker',
     'j_jolly', 'j_zany', 'j_mad', 'j_crazy', 'j_droll',

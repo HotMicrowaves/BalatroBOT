@@ -76,13 +76,12 @@ JOKER_DEFAULTS: dict[str, dict] = {
     "j_cloud_9": {"extra": 1},
     "j_rocket": {"extra": {"dollars": 1, "increase": 2}},
     "j_satellite": {"extra": 1},
-    "j_matador": {"extra": 8},
     "j_mime": {"extra": 1},
     "j_hack": {"extra": 1},
     "j_sock_and_buskin": {"extra": 1},
-    "j_hanging_chad": {"extra": 2},
+    "j_hanging_chad": {"extra": 2},  # house rule: 1st and 2nd scoring cards once each = 2 per hand
     "j_dusk": {"extra": 1},
-    "j_selzer": {"extra": 10},
+    "j_selzer": {"extra": 8},  # house rule: 8 hands instead of 10
 }
 
 
@@ -204,7 +203,7 @@ def _played_triggers(ctx: MoneyContext, c: DeckCard) -> float:
     t += ctx.total("j_hack") if c.rank in LOW_RANKS and c.enhancement != "m_stone" else 0.0
     t += ctx.count("j_selzer")                              # every played card, while it lasts
     t += ctx.total("j_dusk") / max(ctx.hands, 1)            # final hand only
-    t += ctx.total("j_hanging_chad") / 5.0                  # first scored card of each hand
+    t += ctx.total("j_hanging_chad") / 5.0                  # 2 of the 5 scored cards of each hand
     return t
 
 
@@ -282,7 +281,6 @@ def max_money(state: dict) -> tuple[float, dict[str, float]]:
 
 JOKER_FLAT = {
     "j_todo_list": lambda ctx: ctx.total("j_todo_list", "dollars") * ctx.hands,
-    "j_matador": lambda ctx: ctx.total("j_matador") if ctx.is_boss and not ctx.boss_disabled else 0.0,
 }
 
 
@@ -303,13 +301,13 @@ def earned_money(start: dict | None, end_state: dict) -> float | None:
     interest, tags and static jokers (STATIC_JOKERS; needs mod version 2 to tell them apart).
 
     `end_state` must be after the round evaluation (the cash_out response). Returns None
-    if the mod is missing, the evaluation doesn't belong to this blind, or Mr. Bones saved it.
+    if the mod is missing or the evaluation doesn't belong to this blind.
     """
     rl = end_state.get("rl") or {}
     ev = rl.get("last_eval")
     if start is None or not isinstance(ev, dict):
         return None
-    if int(ev.get("seq") or 0) <= start["eval_seq"] or ev.get("saved"):
+    if int(ev.get("seq") or 0) <= start["eval_seq"]:
         return None
     in_blind = max(float(ev.get("income_before") or 0) - start["income_total"], 0.0)
     rows = ev.get("rows") or []

@@ -10,7 +10,7 @@ import numpy as np
 from . import state as S
 from .jokers import JOKER_INDEX, JOKER_KEYS
 
-MAX_HAND = 8  # the agent can see/select the first 8 hand cards
+MAX_HAND = 15  # the agent sees/selects the 15 best hand cards (engine caps hand size at 15)
 
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"]
 SUITS = ["H", "D", "C", "S"]
@@ -26,13 +26,16 @@ BLIND_TYPES = ["SMALL", "BIG", "BOSS"]
 # Ancient suit, Castle suit), and money flags
 CONTEXT_FEATURES = (len(BLIND_TYPES) + len(JOKER_KEYS)
                     + len(RANKS) + len(RANKS) + len(SUITS) + len(SUITS) + len(SUITS) + 4)
-OBS_SIZE = MAX_HAND * CARD_FEATURES + GLOBAL_FEATURES + CONTEXT_FEATURES
+DECK_FEATURES = len(RANKS) + len(SUITS)  # rank/suit counts of the undrawn deck
+OBS_SIZE = MAX_HAND * CARD_FEATURES + GLOBAL_FEATURES + CONTEXT_FEATURES + DECK_FEATURES
 
-# Every subset of 1..5 card positions out of MAX_HAND: 8+28+56+70+56 = 218
+# Every subset of 1..5 card positions out of MAX_HAND: 15+105+455+1365+3003 = 4943
 COMBOS: list[tuple[int, ...]] = [
     c for k in range(1, 6) for c in itertools.combinations(range(MAX_HAND), k)
 ]
 N_COMBOS = len(COMBOS)
+_COMBO_INDEX = {c: i for i, c in enumerate(COMBOS)}
+_COMBO_TOP = np.array([c[-1] for c in COMBOS])  # highest position each combo uses
 PLAY, DISCARD = 0, 1
 N_ACTIONS = 2 * N_COMBOS  # [0, N_COMBOS) = play, [N_COMBOS, 2*N_COMBOS) = discard
 
@@ -43,7 +46,7 @@ def decode_action(action: int) -> tuple[int, tuple[int, ...]]:
 
 
 def encode_action(kind: int, cards: tuple[int, ...]) -> int:
-    return kind * N_COMBOS + COMBOS.index(tuple(sorted(cards)))
+    return kind * N_COMBOS + _COMBO_INDEX[tuple(sorted(cards))]
 
 
 def _one_hot(vec: np.ndarray, offset: int, options: list, value) -> int:
@@ -75,7 +78,7 @@ def hand_order(state: dict) -> list[int]:
     The agent always sees and selects cards in this canonical order; the env maps
     its choices back to real hand indices. Unranked cards (Stone) go last.
     """
-    hand = S.hand_cards(state)[:MAX_HAND]
+    hand = S.hand_cards(state)
 
     def key(i: int):
         rank, suit = S.card_rank(hand[i]), S.card_suit(hand[i])
@@ -83,7 +86,7 @@ def hand_order(state: dict) -> list[int]:
         su = SUITS.index(suit) if suit in SUITS else len(SUITS)
         return (-r, su, i)
 
-    return sorted(range(len(hand)), key=key)
+    return sorted(range(len(hand)), key=key)[:MAX_HAND]
 
 
 def encode_observation(state: dict, order: list[int] | None = None, money_max: float = 0.0) -> np.ndarray:
@@ -112,7 +115,7 @@ def encode_observation(state: dict, order: list[int] | None = None, money_max: f
         if rank in RANKS:
             obs[g + 8 + RANKS.index(rank)] += 0.25
         if suit in SUITS:
-            obs[g + 8 + len(RANKS) + SUITS.index(suit)] += 0.125
+            obs[g + 8 + len(RANKS) + SUITS.index(suit)] += 1.0 / MAX_HAND
 
     c = g + GLOBAL_FEATURES
     blind = S.current_blind(state) or {}
@@ -134,6 +137,13 @@ def encode_observation(state: dict, order: list[int] | None = None, money_max: f
     obs[c + 1] = float((rnd.get("discards_used") or 0) == 0)      # Delayed Gratification still live
     obs[c + 2] = float(float(rl.get("money_per_discard") or 0) > 0)  # discards pay at round end
     obs[c + 3] = min(float(rl.get("probabilities_normal") or 1) / 4.0, 1.0)
+    d = c + 4
+    for card in S.area_cards(state, "cards"):  # what can still be drawn this round
+        rank, suit = S.card_rank(card), S.card_suit(card)
+        if rank in RANKS:
+            obs[d + RANKS.index(rank)] += 0.25
+        if suit in SUITS:
+            obs[d + len(RANKS) + SUITS.index(suit)] += 1.0 / 13
     np.clip(obs, 0.0, 1.0, out=obs)
     return obs
 
@@ -144,10 +154,7 @@ def action_mask(state: dict) -> np.ndarray:
     if state.get("state") != "SELECTING_HAND":
         return mask
     n = min(len(S.hand_cards(state)), MAX_HAND)
-    can_play = S.hands_left(state) > 0
-    can_discard = S.discards_left(state) > 0
-    for i, combo in enumerate(COMBOS):
-        if combo[-1] < n:
-            mask[i] = can_play
-            mask[N_COMBOS + i] = can_discard
+    fits = _COMBO_TOP < n
+    mask[:N_COMBOS] = fits & (S.hands_left(state) > 0)
+    mask[N_COMBOS:] = fits & (S.discards_left(state) > 0)
     return mask

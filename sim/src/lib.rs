@@ -5,6 +5,8 @@
 //! balatro-rs; the BalatroBot-shaped translation lives in python (balatro_rl/sim.py).
 
 use balatro_rs::action::Action;
+use balatro_rs::ante::Ante;
+use balatro_rs::stage::{Blind, Stage};
 use balatro_rs::config::Config;
 use balatro_rs::game::Game;
 use balatro_rs::joker::{JokerEffects, Jokers};
@@ -18,6 +20,8 @@ struct Sim {
     actions: Vec<Action>,
     next_joker_id: usize,
     boss_effects: bool,
+    /// The game right after the current blind was selected (for the beatability check).
+    blind_start: Option<Game>,
 }
 
 impl Sim {
@@ -42,9 +46,16 @@ impl Sim {
             config.seed = seed;
         }
         config.money_start = money_start;
+        config.available_max = 15; // house rule: hand size never exceeds the agent's 15 slots
         let mut game = Game::new(config);
         game.start();
-        let mut s = Sim { game, actions: Vec::new(), next_joker_id: 1_000_000, boss_effects };
+        let mut s = Sim {
+            game,
+            actions: Vec::new(),
+            next_joker_id: 1_000_000,
+            boss_effects,
+            blind_start: None,
+        };
         s.refresh();
         s
     }
@@ -124,7 +135,56 @@ impl Sim {
             .iter()
             .position(|a| action_kind(a) == kind)
             .ok_or_else(|| PyValueError::new_err(format!("{kind} not legal now")))?;
-        self.act(idx)
+        self.act(idx)?;
+        if kind == "SelectBlind" {
+            self.blind_start = Some(self.game.clone());
+        }
+        Ok(())
+    }
+
+    /// Optimistic ceiling on the score the current blind could reach, computed from the
+    /// game as it was when the blind was selected (see Game::estimate_blind_ceiling).
+    #[pyo3(signature = (deals=8))]
+    fn blind_ceiling(&self, deals: usize) -> PyResult<usize> {
+        let g = self
+            .blind_start
+            .as_ref()
+            .ok_or_else(|| PyValueError::new_err("no blind selected yet"))?;
+        let seed = g.seed ^ (g.round as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        Ok(g.estimate_blind_ceiling(deals, seed))
+    }
+
+    /// Scenario setup, before a blind is selected: jump to `ante` (1-8) so that `blind`
+    /// ("Small", "Big", "Boss") is the next one, and replace the jokers with `jokers`
+    /// (engine names, each with an optional selector JSON).
+    fn setup_blind(&mut self, ante: usize, blind: &str, jokers: Vec<(String, Option<String>)>) -> PyResult<()> {
+        if self.game.stage != Stage::PreBlind() {
+            return Err(PyValueError::new_err("setup_blind needs PreBlind"));
+        }
+        self.game.ante_current = match ante {
+            1 => Ante::One,
+            2 => Ante::Two,
+            3 => Ante::Three,
+            4 => Ante::Four,
+            5 => Ante::Five,
+            6 => Ante::Six,
+            7 => Ante::Seven,
+            8 => Ante::Eight,
+            _ => return Err(PyValueError::new_err(format!("bad ante {ante}"))),
+        };
+        self.game.blind = match blind {
+            "Small" => None,
+            "Big" => Some(Blind::Small),
+            "Boss" => Some(Blind::Big),
+            _ => return Err(PyValueError::new_err(format!("bad blind {blind}"))),
+        };
+        self.game.jokers.clear();
+        self.game.jokers_changed();
+        for (name, sel) in jokers {
+            self.add_joker(&name, sel.as_deref())?;
+        }
+        self.refresh();
+        Ok(())
     }
 
     /// Testing hook: overwrite the chips scored in the current blind.
