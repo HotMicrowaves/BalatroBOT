@@ -84,8 +84,8 @@ def test_dying_to_small_blind_is_harsh():
     assert info["last_blind"]["outcome"] == "died"
 
 
-def test_boss_reward_is_log_score_only():
-    env = make_env(boss_score_weight=1.0, boss_death_penalty=0.0, discard_penalty=5.0)
+def test_boss_reward_is_log_score_plus_clear_bonus():
+    env = make_env(boss_score_weight=1.0, boss_death_penalty=0.0, discard_penalty=5.0, boss_clear_bonus=2.0)
     env.reset()
     env.client.blind_idx = 2
     env._state, env._blind = env.client.gamestate(), None
@@ -95,11 +95,11 @@ def test_boss_reward_is_log_score_only():
     _, reward, _, _, _ = env.step(E.encode_action(E.PLAY, (0,)))
     chips = env.client.chips
     assert reward == pytest.approx(math.log1p(chips) / math.log1p(target))
-    # beating the boss: no discard penalty, small money reward only
+    # beating the boss: clear bonus, no discard penalty, small money reward
     _one_chip_away(env)
     _, reward, _, _, info = env.step(E.encode_action(E.PLAY, (0,)))
     assert info["last_blind"]["type"] == "BOSS"
-    assert 0 < reward < 1.0
+    assert 2.0 < reward < 3.0
 
 
 def test_mail_in_rebate_money_counts():
@@ -207,6 +207,6 @@ def test_undrawn_deck_counts():
     state = {"state": "SELECTING_HAND", "hand": {"cards": []},
              "cards": {"cards": [_card(r, su, i) for i, (r, su) in enumerate(spec)]}}
     obs = E.encode_observation(state)
-    d = E.OBS_SIZE - E.DECK_FEATURES
+    d = E.OBS_SIZE - E.TODO_FEATURES - E.DECK_FEATURES
     assert obs[d + E.RANKS.index("A")] == 0.5 and obs[d + E.RANKS.index("2")] == 0.25
     assert math.isclose(obs[d + len(E.RANKS) + E.SUITS.index("S")], 2 / 13, rel_tol=1e-6)

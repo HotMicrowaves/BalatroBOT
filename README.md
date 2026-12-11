@@ -13,7 +13,7 @@ booster packs. Shop and joker decisions come later.
 |---|---|
 | `src/balatro_rl/client.py` | JSON-RPC client; errors raised as typed exceptions (`NotAllowed`, `InvalidState`, ...) |
 | `src/balatro_rl/state.py` | Accessors for the game-state dict; adjust these if the live schema differs |
-| `src/balatro_rl/encoding.py` | Observation vector (837 floats) and action mapping (9886 actions) |
+| `src/balatro_rl/encoding.py` | Observation vector (849 floats) and action mapping (9886 actions) |
 | `src/balatro_rl/env.py` | `BalatroEnv` (gymnasium) |
 | `src/balatro_rl/money.py` | Money ceiling per blind (joker estimators) and money actually earned |
 | `src/balatro_rl/jokers.py` | The 150 joker keys (observation order) |
@@ -38,16 +38,17 @@ booster packs. Shop and joker decisions come later.
   - blind type (small, big, boss) and the jokers held (150 keys);
   - this round's joker targets: Mail-In Rebate rank, The Idol rank and suit, Ancient Joker suit, Castle suit;
   - money flags: this blind's money ceiling, "no discards used yet" (Delayed Gratification), "discards pay", probability multiplier;
-  - counts of each rank (13) and suit (4) still in the undrawn deck.
+  - counts of each rank (13) and suit (4) still in the undrawn deck;
+  - To Do List's target poker hand (12).
 
 ## Reward
 
 | | Small / Big blind | Boss blind |
 |---|---|---|
 | Scoring | progress toward the target, **capped at the target** | `log1p(chips) / log1p(target)`, uncapped (stands in for the PVP blind) |
-| Clearing it | +1 (`blind_bonus`) | nothing extra |
+| Clearing it | +1 (`blind_bonus`) | +1 (`boss_clear_bonus`, `--boss-clear-bonus`) |
 | Dying to it | **−10** (`death_penalty`), or 0 if the blind was **unbeatable** | 0 (`boss_death_penalty`), the run just ends |
-| Money | `money_weight` (2) × earned ÷ ceiling, from 0 to 1 | `boss_money_weight` (0.1) × the same ratio |
+| Money | `money_weight` (2) × earned ÷ ceiling, from 0 to 1. In-blind income (econ jokers) is paid on the step it arrives, the rest at cash-out; same total (`--no-money-shaping` pays it all at cash-out) | `boss_money_weight` (0.1) × the same ratio, paid the same way |
 | Unused discards | −0.2 each (`discard_penalty`), unless discards pay (Green Deck) or you hold Delayed Gratification | none |
 | Under expected value | −`under_ev_weight` (3) × (thr − money ratio) / thr when the ratio is below thr: the random-play median for the economy joker held (`env.ECON_EV_THRESHOLDS`, 0.09–0.20), else `under_ev_threshold` (0.15). Only when the ceiling holds at least $3 beyond leftover hands | none |
 
@@ -70,7 +71,7 @@ Some terms conflict (e.g. Mail-In uses discards that Delayed Gratification wants
 
 **Money earned** (`money.earned_money`): all income during the blind plus the round-end payouts. It leaves out the blind's own payout, interest, tags and static jokers. It needs the companion mod; without it the money term is 0.
 
-**Econ scenario** (`--scenario econ`, sim only): each episode is one blind, a random small/big/boss blind of ante 1 to `--scenario-max-ante` (3). The bot gets one economy joker (Faceless, Mail-In Rebate, Business Card, To Do List or Reserved Parking) plus 2–4 other random jokers (implemented, not idle, not banned, not economy). The episode ends at cash-out or death, and the next one starts with new jokers in a new random blind.
+**Econ scenario** (`--scenario econ`, sim only): each episode is one blind, a random small/big/boss blind of ante 1 to `--scenario-max-ante` (3). The bot gets one economy joker (Faceless, Mail-In Rebate, Business Card, To Do List or Reserved Parking) plus 2–4 other random jokers (implemented, not idle, not banned, not economy, not Madness, which can destroy the econ joker). The episode ends at cash-out or death, and the next one starts with new jokers in a new random blind.
 
 **Jokers:** the shop is skipped, so the agent only has jokers you give it at the start of each run:
 - `--start-jokers j_mail j_business` gives fixed jokers.

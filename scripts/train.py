@@ -137,6 +137,7 @@ def make_env_fn(args, rank: int):
             discard_penalty=args.discard_penalty, boss_money_weight=args.boss_money_weight,
             under_ev_weight=args.under_ev_weight, under_ev_threshold=args.under_ev_threshold,
             unbeatable_check=not args.no_unbeatable_check,
+            boss_clear_bonus=args.boss_clear_bonus, money_shaping=not args.no_money_shaping,
             scenario=args.scenario, scenario_max_ante=args.scenario_max_ante,
         )
         return Monitor(env, info_keywords=("blinds_beaten", "ante"))
@@ -171,6 +172,9 @@ def main() -> None:
                    help="worst-case penalty when a small/big blind earns under its expected money ratio")
     p.add_argument("--under-ev-threshold", type=float, default=0.15,
                    help="expected money ratio when no economy joker from ECON_EV_THRESHOLDS is held")
+    p.add_argument("--boss-clear-bonus", type=float, default=1.0, help="reward for clearing a boss blind")
+    p.add_argument("--no-money-shaping", action="store_true",
+                   help="pay the whole money reward at cash-out instead of as income arrives")
     p.add_argument("--no-unbeatable-check", action="store_true",
                    help="always apply the death penalty, even for blinds the sim says were unbeatable")
     p.add_argument("--scenario", choices=["econ"], default=None,
@@ -179,11 +183,14 @@ def main() -> None:
     p.add_argument("--timesteps", type=int, default=100_000)
     p.add_argument("--run-name", default="ppo")
     p.add_argument("--runs-dir", default="runs")
+    p.add_argument("--device", default="auto", help="torch device: auto (GPU if available), cuda or cpu")
     p.add_argument("--resume", default=None, help="path to a saved model .zip")
     p.add_argument("--save-every", type=int, default=10_000, help="checkpoint interval in env steps")
     p.add_argument("--seed", type=int, default=0)
     # PPO hyperparameters
-    p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--lr", type=float, default=3e-4, help="also applied when resuming")
+    p.add_argument("--target-kl", type=float, default=0.02,
+                   help="stop each update's epochs early past this KL (0 = off); also applied when resuming")
     p.add_argument("--n-steps", type=int, default=512, help="rollout length per env")
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--gamma", type=float, default=0.99)
@@ -208,8 +215,10 @@ def main() -> None:
     vec_env = SubprocVecEnv(fns) if use_procs else DummyVecEnv(fns)
 
     if args.resume:
-        model = MaskablePPO.load(args.resume, env=vec_env, tensorboard_log=str(Path(args.runs_dir)))
-        print(f"resumed from {args.resume}")
+        model = MaskablePPO.load(args.resume, env=vec_env, tensorboard_log=str(Path(args.runs_dir)),
+                                  device=args.device,
+                                  custom_objects={"learning_rate": args.lr, "target_kl": args.target_kl or None})
+        print(f"resumed from {args.resume} (lr={args.lr}, target_kl={args.target_kl or None})")
     else:
         model = MaskablePPO(
             "MlpPolicy",
@@ -219,9 +228,11 @@ def main() -> None:
             batch_size=args.batch_size,
             gamma=args.gamma,
             ent_coef=args.ent_coef,
+            target_kl=args.target_kl or None,
             policy_kwargs={"net_arch": args.net},
             tensorboard_log=str(Path(args.runs_dir)),
             seed=args.seed,
+            device=args.device,
             verbose=1,
         )
 

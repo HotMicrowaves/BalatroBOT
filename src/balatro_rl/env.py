@@ -10,8 +10,10 @@ Reward (see README "Reward"):
   - `blind_bonus` for clearing it, `death_penalty` (harsh) for dying to it, unless the
     blind was unbeatable with the jokers and deck held (an optimistic score ceiling from
     the engine is below the target): then dying costs nothing, it's the shop's fault
-  - at cash-out: `money_weight * earned / max_money` (0..1), where max_money is the
-    hypothetical ceiling for this blind with the jokers held (balatro_rl.money)
+  - money: `money_weight * earned / max_money` (0..1), where max_money is the
+    hypothetical ceiling for this blind with the jokers held (balatro_rl.money). With
+    `money_shaping`, in-blind income (econ jokers) is paid on the step it arrives and
+    only the remainder at cash-out, so the total is unchanged but credit comes sooner
   - `-under_ev_weight * (thr - ratio) / thr` when the money ratio falls short of `thr`:
     the random-play median for the economy joker held (ECON_EV_THRESHOLDS; the lowest if
     several), else `under_ev_threshold`. Only when the blind's ceiling has at least
@@ -20,7 +22,8 @@ Reward (see README "Reward"):
     (money per discard, e.g. Green Deck, or Delayed Gratification)
 * Boss blind (stands in for the multiplayer PVP blind)
   - score only: `boss_score_weight * log1p(chips) / log1p(target)` paid as it accrues
-  - a small `boss_money_weight * earned / max_money`
+  - a small `boss_money_weight * earned / max_money` (shaped the same way)
+  - `boss_clear_bonus` for clearing it
   - `boss_death_penalty` (default 0) if it ends the run
 
 Scenario "econ" (`scenario="econ"`): each episode is one blind. At reset the run jumps to
@@ -49,11 +52,19 @@ from .client import BalatroClient, InvalidState, NotAllowed
 # Scenario "econ": exactly one of these each episode.
 ECON_JOKERS = ["j_faceless", "j_mail", "j_business", "j_todo_list", "j_reserved_parking"]
 
+# Never dealt alongside them: Madness destroys a random joker, sometimes the econ one.
+SCENARIO_EXCLUDED = {"j_madness"}
+
 # Under-EV thresholds: the median money ratio (earned / ceiling) of a random agent clearing
 # small/big blinds in the econ scenario with that joker (3000 episodes, 2026-12-11). Falling
 # below what random play earns counts as harshly under expected value.
 ECON_EV_THRESHOLDS = {"j_business": 0.20, "j_faceless": 0.09, "j_mail": 0.13,
                       "j_reserved_parking": 0.18, "j_todo_list": 0.11}
+
+def _income(state: dict) -> float:
+    """Running in-blind income counter from the mod / sim (0 if missing)."""
+    return float((state.get("rl") or {}).get("income_total") or 0.0)
+
 
 STABLE_STATES = {
     "MENU", "BLIND_SELECT", "SELECTING_HAND", "ROUND_EVAL", "SHOP", "SMODS_BOOSTER_OPENED", "GAME_OVER",
@@ -69,6 +80,7 @@ class BlindContext:
     breakdown: dict = field(default_factory=dict)
     income: dict | None = None  # money.income_snapshot
     jokers: list = field(default_factory=list)
+    money_paid: float = 0.0    # money reward already paid in-blind (money_shaping)
 
 
 class BalatroEnv(gym.Env):
@@ -92,6 +104,8 @@ class BalatroEnv(gym.Env):
         boss_score_weight: float = 1.0,
         boss_money_weight: float = 0.1,
         boss_death_penalty: float = 0.0,
+        boss_clear_bonus: float = 1.0,
+        money_shaping: bool = True,
         # punish clearing a small/big blind well under its money ceiling
         under_ev_weight: float = 3.0,
         under_ev_threshold: float = 0.15,
@@ -122,6 +136,7 @@ class BalatroEnv(gym.Env):
         self.money_weight, self.discard_penalty = money_weight, discard_penalty
         self.boss_score_weight, self.boss_money_weight = boss_score_weight, boss_money_weight
         self.boss_death_penalty = boss_death_penalty
+        self.boss_clear_bonus, self.money_shaping = boss_clear_bonus, money_shaping
         self.under_ev_weight, self.under_ev_threshold = under_ev_weight, under_ev_threshold
         self.under_ev_min_dollars = under_ev_min_dollars
         self.unbeatable_check, self.ceiling_deals = unbeatable_check, ceiling_deals
@@ -189,6 +204,13 @@ class BalatroEnv(gym.Env):
         terminated = False
         # score reward, measured before auto-advancing (chips reset at the next blind)
         reward = self._score_reward(prev, new, blind)
+        money_w = self.boss_money_weight if is_boss else self.money_weight
+        if self.money_shaping and blind.max_money > 0:
+            gained = _income(new) - _income(prev)
+            if gained:
+                paid = money_w * gained / blind.max_money
+                blind.money_paid += paid
+                reward += paid
 
         if phase == "GAME_OVER":
             terminated = True
@@ -200,7 +222,9 @@ class BalatroEnv(gym.Env):
                                ceiling=ceiling)
         elif phase != "SELECTING_HAND":  # the blind ended -> ROUND_EVAL (or later)
             self.blinds_beaten += 1
-            if not is_boss:
+            if is_boss:
+                reward += self.boss_clear_bonus
+            else:
                 reward += self.blind_bonus
                 if not M.discard_penalty_exempt(new):
                     reward -= self.discard_penalty * S.discards_left(new)
@@ -223,7 +247,8 @@ class BalatroEnv(gym.Env):
             ratio = 0.0
             if earned is not None and blind.max_money > 0:
                 ratio = float(np.clip(earned / blind.max_money, 0.0, 1.0))
-            reward += (self.boss_money_weight if is_boss else self.money_weight) * ratio
+            if earned is not None:
+                reward += money_w * ratio - blind.money_paid  # remainder after in-blind payments
             under_ev = 0.0
             if not is_boss and earned is not None and self._money_at_stake(blind) >= self.under_ev_min_dollars:
                 thr = self._ev_threshold(blind)
@@ -286,7 +311,7 @@ class BalatroEnv(gym.Env):
         ante = int(rng.integers(1, self.scenario_max_ante + 1))
         blind = str(rng.choice(["SMALL", "BIG", "BOSS"]))
         keys = [str(rng.choice(ECON_JOKERS))]
-        others = [k for k in self.joker_pool if k not in ECON_JOKERS]
+        others = [k for k in self.joker_pool if k not in ECON_JOKERS and k not in SCENARIO_EXCLUDED]
         lo, hi = self.scenario_other_jokers
         n = min(int(rng.integers(lo, hi + 1)), len(others))
         keys += [str(k) for k in rng.choice(others, size=n, replace=False)] if n else []
@@ -320,7 +345,7 @@ class BalatroEnv(gym.Env):
             "money_max": blind.max_money, "money_breakdown": blind.breakdown,
             "money_earned": earned, "money_ratio": ratio, "discards_left": discards_left,
             "under_ev_penalty": under_ev, "score_ceiling": ceiling, "jokers": blind.jokers,
-            "money_at_stake": self._money_at_stake(blind),
+            "money_at_stake": self._money_at_stake(blind), "money_paid_early": blind.money_paid,
         }
         self._blind = None
 

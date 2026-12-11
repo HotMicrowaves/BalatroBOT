@@ -272,3 +272,56 @@ def test_unbeatable_death_not_penalized():
     br = info["last_blind"]
     if br["outcome"] != "cleared":
         assert br["outcome"] == "died_unbeatable" and min(rewards) > -10
+
+
+def test_plus_mult_jokers_ordered_before_x_mult():
+    c = SimBalatroClient(seed=1, warn_unsupported=False)
+    c.start()
+    st = c.setup_blind(1, "SMALL", ["j_duo", "j_joker", "j_banner", "j_family", "j_jolly"])
+    assert [j["key"] for j in st["jokers"]["cards"]] == ["j_joker", "j_banner", "j_jolly", "j_duo", "j_family"]
+
+
+def _episode_rewards(env, seed, rng_seed):
+    rng = np.random.default_rng(rng_seed)
+    obs, info = env.reset(seed=seed)
+    rewards, done = [], False
+    while not done:
+        a = int(rng.choice(np.flatnonzero(info["action_mask"])))
+        obs, r, term, trunc, info = env.step(a)
+        rewards.append(r)
+        done = term or trunc
+    return rewards, env.last_blind
+
+
+def test_money_shaping_moves_credit_earlier_not_total():
+    shaped, flat = _scenario_env(seed=5), _scenario_env(seed=5, money_shaping=False)
+    early = 0
+    for ep in range(40):
+        rs, blind = _episode_rewards(shaped, 100 + ep, ep)
+        rf, _ = _episode_rewards(flat, 100 + ep, ep)
+        assert len(rs) == len(rf)
+        if blind["outcome"] == "cleared":
+            assert sum(rs) == pytest.approx(sum(rf), abs=1e-6)
+            early += any(abs(a - b) > 1e-9 for a, b in zip(rs[:-1], rf[:-1]))
+    assert early > 0  # some econ money was paid before the blind ended
+
+
+def test_boss_clear_bonus():
+    env = _scenario_env(seed=7, boss_clear_bonus=5.0)
+    base = _scenario_env(seed=7, boss_clear_bonus=0.0)
+    for ep in range(200):
+        rs, blind = _episode_rewards(env, 300 + ep, ep)
+        if blind["type"] == "BOSS" and blind["outcome"] == "cleared":
+            rb, _ = _episode_rewards(base, 300 + ep, ep)
+            assert sum(rs) - sum(rb) == pytest.approx(5.0)
+            return
+    pytest.skip("no boss cleared by random play")
+
+
+def test_todo_target_observed():
+    c = SimBalatroClient(seed=1, warn_unsupported=False)
+    c.start()
+    st = c.setup_blind(1, "SMALL", ["j_todo_list"])
+    want = next(j for j in st["rl"]["jokers"] if j["key"] == "j_todo_list")["ability"]["extra"]["poker_hand"]
+    todo = E.encode_observation(st)[-E.TODO_FEATURES:]
+    assert todo.sum() == 1 and E.POKER_HANDS[int(todo.argmax())] == want

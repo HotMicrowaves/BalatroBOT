@@ -47,6 +47,7 @@ impl Sim {
         }
         config.money_start = money_start;
         config.available_max = 15; // house rule: hand size never exceeds the agent's 15 slots
+        config.order_jokers = true; // house rule: +Mult jokers sit left of xMult jokers
         let mut game = Game::new(config);
         game.start();
         let mut s = Sim {

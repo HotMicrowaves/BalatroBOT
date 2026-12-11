@@ -22,12 +22,15 @@ CARD_FLAGS = ["present", "debuff", "hidden", "no_rank"]
 CARD_FEATURES = len(RANKS) + len(SUITS) + len(ENHANCEMENTS) + len(EDITIONS) + len(SEALS) + len(CARD_FLAGS)
 GLOBAL_FEATURES = 8 + len(RANKS) + len(SUITS)  # scalars + rank/suit counts
 BLIND_TYPES = ["SMALL", "BIG", "BOSS"]
+POKER_HANDS = ["High Card", "Pair", "Two Pair", "Three of a Kind", "Straight", "Flush", "Full House",
+               "Four of a Kind", "Straight Flush", "Five of a Kind", "Flush House", "Flush Five"]
 # blind type, jokers held, this round's joker targets (Mail-In rank, Idol rank+suit,
 # Ancient suit, Castle suit), and money flags
 CONTEXT_FEATURES = (len(BLIND_TYPES) + len(JOKER_KEYS)
                     + len(RANKS) + len(RANKS) + len(SUITS) + len(SUITS) + len(SUITS) + 4)
 DECK_FEATURES = len(RANKS) + len(SUITS)  # rank/suit counts of the undrawn deck
-OBS_SIZE = MAX_HAND * CARD_FEATURES + GLOBAL_FEATURES + CONTEXT_FEATURES + DECK_FEATURES
+TODO_FEATURES = len(POKER_HANDS)  # To Do List's target hand this round
+OBS_SIZE = MAX_HAND * CARD_FEATURES + GLOBAL_FEATURES + CONTEXT_FEATURES + DECK_FEATURES + TODO_FEATURES
 
 # Every subset of 1..5 card positions out of MAX_HAND: 15+105+455+1365+3003 = 4943
 COMBOS: list[tuple[int, ...]] = [
@@ -144,6 +147,12 @@ def encode_observation(state: dict, order: list[int] | None = None, money_max: f
             obs[d + RANKS.index(rank)] += 0.25
         if suit in SUITS:
             obs[d + len(RANKS) + SUITS.index(suit)] += 1.0 / 13
+    d += DECK_FEATURES
+    for j in rl.get("jokers") or []:
+        if j.get("key") == "j_todo_list":
+            extra = (j.get("ability") or {}).get("extra")
+            if isinstance(extra, dict):
+                _one_hot(obs, d, POKER_HANDS, extra.get("poker_hand"))
     np.clip(obs, 0.0, 1.0, out=obs)
     return obs
 

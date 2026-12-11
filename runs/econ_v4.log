@@ -1,0 +1,330 @@
+Using cuda device
+Logging to runs\econ_v4_1
+---------------------------------------
+| balatro/                 |          |
+|    ante_mean             | 1.99     |
+|    big/clear_rate        | 0.211    |
+|    big/cleared           | 60       |
+|    big/died              | 224      |
+|    big/died_unbeatable   | 39       |
+|    big/money_ratio       | 0.15     |
+|    big/under_ev_rate     | 0.567    |
+|    blinds_beaten_max     | 1        |
+|    blinds_beaten_mean    | 0.19     |
+|    boss/clear_rate       | 0.197    |
+|    boss/cleared          | 47       |
+|    boss/died             | 192      |
+|    boss/died_unbeatable  | 78       |
+|    boss/money_ratio      | 0.142    |
+|    small/clear_rate      | 0.295    |
+|    small/cleared         | 88       |
+|    small/died            | 210      |
+|    small/died_unbeatable | 16       |
+|    small/money_ratio     | 0.175    |
+|    small/under_ev_rate   | 0.58     |
+| rollout/                 |          |
+|    ep_len_mean           | 6.5      |
+|    ep_rew_mean           | -3.84    |
+| time/                    |          |
+|    fps                   | 668      |
+|    iterations            | 1        |
+|    time_elapsed          | 9        |
+|    total_timesteps       | 6144     |
+---------------------------------------
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 2.27        |
+|    big/clear_rate        | 0.228       |
+|    big/cleared           | 64          |
+|    big/died              | 217         |
+|    big/died_unbeatable   | 41          |
+|    big/money_ratio       | 0.163       |
+|    big/under_ev_rate     | 0.625       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.2         |
+|    boss/clear_rate       | 0.207       |
+|    boss/cleared          | 51          |
+|    boss/died             | 195         |
+|    boss/died_unbeatable  | 87          |
+|    boss/money_ratio      | 0.174       |
+|    small/clear_rate      | 0.335       |
+|    small/cleared         | 91          |
+|    small/died            | 181         |
+|    small/died_unbeatable | 32          |
+|    small/money_ratio     | 0.132       |
+|    small/under_ev_rate   | 0.659       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.51        |
+|    ep_rew_mean           | -2.82       |
+| time/                    |             |
+|    fps                   | 604         |
+|    iterations            | 2           |
+|    time_elapsed          | 20          |
+|    total_timesteps       | 12288       |
+| train/                   |             |
+|    approx_kl             | 0.017192824 |
+|    clip_fraction         | 0.226       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -6          |
+|    explained_variance    | -0.00574    |
+|    learning_rate         | 0.0003      |
+|    loss                  | 3.6         |
+|    n_updates             | 10          |
+|    policy_gradient_loss  | -0.0862     |
+|    value_loss            | 10.6        |
+------------------------------------------
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 2.11        |
+|    big/clear_rate        | 0.203       |
+|    big/cleared           | 54          |
+|    big/died              | 212         |
+|    big/died_unbeatable   | 56          |
+|    big/money_ratio       | 0.167       |
+|    big/under_ev_rate     | 0.519       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.18        |
+|    boss/clear_rate       | 0.166       |
+|    boss/cleared          | 43          |
+|    boss/died             | 216         |
+|    boss/died_unbeatable  | 77          |
+|    boss/money_ratio      | 0.172       |
+|    small/clear_rate      | 0.322       |
+|    small/cleared         | 93          |
+|    small/died            | 196         |
+|    small/died_unbeatable | 9           |
+|    small/money_ratio     | 0.174       |
+|    small/under_ev_rate   | 0.527       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.67        |
+|    ep_rew_mean           | -4.01       |
+| time/                    |             |
+|    fps                   | 593         |
+|    iterations            | 3           |
+|    time_elapsed          | 31          |
+|    total_timesteps       | 18432       |
+| train/                   |             |
+|    approx_kl             | 0.017642973 |
+|    clip_fraction         | 0.197       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -6.01       |
+|    explained_variance    | 0.514       |
+|    learning_rate         | 0.0003      |
+|    loss                  | 3.66        |
+|    n_updates             | 20          |
+|    policy_gradient_loss  | -0.0829     |
+|    value_loss            | 7.87        |
+------------------------------------------
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 1.78        |
+|    big/clear_rate        | 0.24        |
+|    big/cleared           | 64          |
+|    big/died              | 203         |
+|    big/died_unbeatable   | 40          |
+|    big/money_ratio       | 0.164       |
+|    big/under_ev_rate     | 0.625       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.24        |
+|    boss/clear_rate       | 0.188       |
+|    boss/cleared          | 45          |
+|    boss/died             | 195         |
+|    boss/died_unbeatable  | 73          |
+|    boss/money_ratio      | 0.188       |
+|    small/clear_rate      | 0.29        |
+|    small/cleared         | 87          |
+|    small/died            | 213         |
+|    small/died_unbeatable | 30          |
+|    small/money_ratio     | 0.146       |
+|    small/under_ev_rate   | 0.621       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.47        |
+|    ep_rew_mean           | -3.39       |
+| time/                    |             |
+|    fps                   | 586         |
+|    iterations            | 4           |
+|    time_elapsed          | 41          |
+|    total_timesteps       | 24576       |
+| train/                   |             |
+|    approx_kl             | 0.021611838 |
+|    clip_fraction         | 0.241       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -5.99       |
+|    explained_variance    | 0.553       |
+|    learning_rate         | 0.0003      |
+|    loss                  | 3.1         |
+|    n_updates             | 30          |
+|    policy_gradient_loss  | -0.0892     |
+|    value_loss            | 7.65        |
+------------------------------------------
+---------------------------------------
+| balatro/                 |          |
+|    ante_mean             | 1.93     |
+|    big/clear_rate        | 0.257    |
+|    big/cleared           | 62       |
+|    big/died              | 179      |
+|    big/died_unbeatable   | 38       |
+|    big/money_ratio       | 0.165    |
+|    big/under_ev_rate     | 0.532    |
+|    blinds_beaten_max     | 1        |
+|    blinds_beaten_mean    | 0.17     |
+|    boss/clear_rate       | 0.171    |
+|    boss/cleared          | 43       |
+|    boss/died             | 208      |
+|    boss/died_unbeatable  | 76       |
+|    boss/money_ratio      | 0.133    |
+|    small/clear_rate      | 0.266    |
+|    small/cleared         | 84       |
+|    small/died            | 232      |
+|    small/died_unbeatable | 29       |
+|    small/money_ratio     | 0.161    |
+|    small/under_ev_rate   | 0.571    |
+| rollout/                 |          |
+|    ep_len_mean           | 6.55     |
+|    ep_rew_mean           | -3.67    |
+| time/                    |          |
+|    fps                   | 581      |
+|    iterations            | 5        |
+|    time_elapsed          | 52       |
+|    total_timesteps       | 30720    |
+| train/                   |          |
+|    approx_kl             | 0.024233 |
+|    clip_fraction         | 0.272    |
+|    clip_range            | 0.2      |
+|    entropy_loss          | -5.99    |
+|    explained_variance    | 0.521    |
+|    learning_rate         | 0.0003   |
+|    loss                  | 3.89     |
+|    n_updates             | 40       |
+|    policy_gradient_loss  | -0.0933  |
+|    value_loss            | 8.11     |
+---------------------------------------
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 1.96        |
+|    big/clear_rate        | 0.269       |
+|    big/cleared           | 76          |
+|    big/died              | 207         |
+|    big/died_unbeatable   | 61          |
+|    big/money_ratio       | 0.164       |
+|    big/under_ev_rate     | 0.618       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.25        |
+|    boss/clear_rate       | 0.199       |
+|    boss/cleared          | 47          |
+|    boss/died             | 189         |
+|    boss/died_unbeatable  | 62          |
+|    boss/money_ratio      | 0.162       |
+|    small/clear_rate      | 0.346       |
+|    small/cleared         | 94          |
+|    small/died            | 178         |
+|    small/died_unbeatable | 42          |
+|    small/money_ratio     | 0.154       |
+|    small/under_ev_rate   | 0.553       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.56        |
+|    ep_rew_mean           | -3.77       |
+| time/                    |             |
+|    fps                   | 579         |
+|    iterations            | 6           |
+|    time_elapsed          | 63          |
+|    total_timesteps       | 36864       |
+| train/                   |             |
+|    approx_kl             | 0.024477854 |
+|    clip_fraction         | 0.287       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -5.98       |
+|    explained_variance    | 0.54        |
+|    learning_rate         | 0.0003      |
+|    loss                  | 4.09        |
+|    n_updates             | 50          |
+|    policy_gradient_loss  | -0.0933     |
+|    value_loss            | 7.92        |
+------------------------------------------
+Early stopping at step 7 due to reaching max kl: 0.03
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 2.12        |
+|    big/clear_rate        | 0.215       |
+|    big/cleared           | 53          |
+|    big/died              | 193         |
+|    big/died_unbeatable   | 59          |
+|    big/money_ratio       | 0.126       |
+|    big/under_ev_rate     | 0.679       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.17        |
+|    boss/clear_rate       | 0.188       |
+|    boss/cleared          | 45          |
+|    boss/died             | 195         |
+|    boss/died_unbeatable  | 72          |
+|    boss/money_ratio      | 0.14        |
+|    small/clear_rate      | 0.302       |
+|    small/cleared         | 93          |
+|    small/died            | 215         |
+|    small/died_unbeatable | 15          |
+|    small/money_ratio     | 0.168       |
+|    small/under_ev_rate   | 0.559       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.63        |
+|    ep_rew_mean           | -3.12       |
+| time/                    |             |
+|    fps                   | 578         |
+|    iterations            | 7           |
+|    time_elapsed          | 74          |
+|    total_timesteps       | 43008       |
+| train/                   |             |
+|    approx_kl             | 0.026274879 |
+|    clip_fraction         | 0.269       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -6          |
+|    explained_variance    | 0.48        |
+|    learning_rate         | 0.0003      |
+|    loss                  | 4.05        |
+|    n_updates             | 58          |
+|    policy_gradient_loss  | -0.0879     |
+|    value_loss            | 9.14        |
+------------------------------------------
+Early stopping at step 7 due to reaching max kl: 0.03
+------------------------------------------
+| balatro/                 |             |
+|    ante_mean             | 2.06        |
+|    big/clear_rate        | 0.198       |
+|    big/cleared           | 51          |
+|    big/died              | 206         |
+|    big/died_unbeatable   | 44          |
+|    big/money_ratio       | 0.166       |
+|    big/under_ev_rate     | 0.549       |
+|    blinds_beaten_max     | 1           |
+|    blinds_beaten_mean    | 0.17        |
+|    boss/clear_rate       | 0.178       |
+|    boss/cleared          | 47          |
+|    boss/died             | 217         |
+|    boss/died_unbeatable  | 80          |
+|    boss/money_ratio      | 0.145       |
+|    small/clear_rate      | 0.274       |
+|    small/cleared         | 77          |
+|    small/died            | 204         |
+|    small/died_unbeatable | 25          |
+|    small/money_ratio     | 0.192       |
+|    small/under_ev_rate   | 0.455       |
+| rollout/                 |             |
+|    ep_len_mean           | 6.46        |
+|    ep_rew_mean           | -4.21       |
+| time/                    |             |
+|    fps                   | 577         |
+|    iterations            | 8           |
+|    time_elapsed          | 85          |
+|    total_timesteps       | 49152       |
+| train/                   |             |
+|    approx_kl             | 0.028792143 |
+|    clip_fraction         | 0.288       |
+|    clip_range            | 0.2         |
+|    entropy_loss          | -5.97       |
+|    explained_variance    | 0.517       |
+|    learning_rate         | 0.0003      |
+|    loss                  | 2.56        |
+|    n_updates             | 66          |
+|    policy_gradient_loss  | -0.0906     |
+|    value_loss            | 8.11        |
+------------------------------------------
+Early stopping at step 5 due to reaching max kl: 0.03
